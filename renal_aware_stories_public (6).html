@@ -1,0 +1,884 @@
+<title>Precision Medication Safety</title>
+<meta name="claude:search" content="Four scrolling story lines, one per tab, each starting with an overview of a renal aware system and then following a fictional hospital patient day by day: refeeding, kidney injury, cognitive decline and substance use. Each chapter shows an illustrated scene, a timeline of kidney function, labs and drugs, what the system sees, and a source linked draft note, ending with the supporting evidence.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* Layout concept: a story player. Scene and timeline side by side, narration under them, the draft note building up as steps advance. */
+:root {
+  --bg: #F4F7F6;
+  --surface: #FFFFFF;
+  --ink: #1F2A2B;
+  --muted: #566567;
+  --teal: #2F7F79;
+  --deep: #12383B;
+  --amber: #C98300;
+  --amber-soft: #FBF1DA;
+  --rust: #B5533C;
+  --line: #D3DDDB;
+  --room: #E3EEEC;
+  --floor: #CFE0DD;
+  --figure: #7FB5AE;
+  --on-deep: #FFFFFF;
+  --f-head: "Source Serif 4", Cambria, Georgia, serif;
+  --f-body: "Source Sans 3", Calibri, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1A1B; --surface: #152728; --ink: #E7F0EF; --muted: #9DB1B0; --teal: #5FB5AD; --deep: #0A1415;
+    --amber: #E8A93A; --amber-soft: #2E2713; --rust: #E58A72; --line: #294244; --room: #1B3335; --floor: #234244;
+    --figure: #4F8F89; --on-deep: #E7F0EF; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1A1B; --surface: #152728; --ink: #E7F0EF; --muted: #9DB1B0; --teal: #5FB5AD; --deep: #0A1415;
+  --amber: #E8A93A; --amber-soft: #2E2713; --rust: #E58A72; --line: #294244; --room: #1B3335; --floor: #234244;
+  --figure: #4F8F89; --on-deep: #E7F0EF; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.5;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1100px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--f-head); color: var(--ink); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 4.6vw, 3rem); font-weight: 700; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); font-weight: 700; }
+header { display: grid; gap: 14px; margin-bottom: 26px; }
+.lead { max-width: 62ch; color: var(--muted); font-size: 1.1rem; }
+.chip { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem; color: var(--muted); background: var(--surface); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.tab { appearance: none; font: inherit; font-weight: 600; font-size: .95rem; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--deep); color: var(--on-deep); border-color: var(--deep); }
+.tab:focus-visible, .btn:focus-visible, .dotbtn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+.story-head { display: grid; gap: 6px; margin-bottom: 16px; }
+.patient { color: var(--muted); }
+
+.stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-width: 0; }
+.panel-label { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 10px 14px 0; }
+.scene svg { display: block; width: 100%; height: auto; }
+.scene video { display: block; width: 100%; height: auto; background: #000; }
+.subtitle { background: var(--deep); color: var(--on-deep); padding: 12px 16px 14px; min-height: 96px; }
+.subtitle .cap { font-size: .8rem; opacity: .8; letter-spacing: .04em; }
+.subtitle .say { font-family: var(--f-head); font-size: 1.15rem; margin-top: 4px; }
+.chartbox { overflow-x: auto; padding: 4px 8px 8px; }
+.chartbox svg { display: block; min-width: 540px; width: 100%; height: auto; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0; }
+.btn { appearance: none; font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+.btn:disabled { opacity: .45; cursor: default; }
+.steps { display: flex; gap: 6px; margin-left: auto; align-items: center; }
+.dotbtn { appearance: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; padding: 0; }
+.dotbtn[aria-current="step"] { background: var(--amber); border-color: var(--amber); color: #1F2A2B; }
+.dotbtn.done { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 900px) { .trio { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card p { color: var(--ink); }
+.card.noise { background: var(--amber-soft); border-color: var(--amber); }
+.card .tag { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--teal); }
+.card.noise .tag { color: var(--amber); }
+
+.note { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 10px; }
+.note-top { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; justify-content: space-between; }
+.note ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.note li { padding: 8px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
+.note li.new { border-color: var(--teal); }
+.src { color: var(--teal); font-weight: 600; font-size: .85rem; white-space: nowrap; }
+.rev { font-size: .85rem; color: var(--muted); }
+.cert { font-size: .95rem; color: var(--muted); }
+.why { margin-top: 18px; max-width: 70ch; color: var(--muted); }
+
+.engine { margin-top: 40px; display: grid; gap: 14px; }
+.engine ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 900px) { .engine ol { grid-template-columns: minmax(0, 1fr); } }
+.engine li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.engine li b { font-family: var(--f-head); display: block; margin-bottom: 4px; }
+footer { margin-top: 36px; color: var(--muted); font-size: .9rem; max-width: 75ch; display: grid; gap: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .blink { animation: blink 1.4s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+.hero { display: grid; gap: 16px; margin-bottom: 28px; }
+.byline { color: var(--muted); font-size: .95rem; }
+.toc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
+@media (max-width: 900px) { .toc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .toc { grid-template-columns: minmax(0, 1fr); } }
+.tocitem { display: grid; gap: 4px; align-content: start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; color: var(--ink); text-decoration: none; }
+.tocitem:hover { border-color: var(--teal); }
+.tocitem b { font-family: var(--f-head); font-size: 1.05rem; }
+.tocitem .muted { font-size: .9rem; }
+.num-big { font-family: var(--f-head); font-weight: 700; color: var(--teal); font-size: 1.5rem; line-height: 1; }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 8px max(16px, env(safe-area-inset-left, 0px)); display: flex; gap: 6px; overflow-x: auto; }
+.nav a { white-space: nowrap; text-decoration: none; color: var(--ink); font-size: .88rem; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.nav a b { color: var(--teal); margin-right: 4px; }
+.sec { margin-top: 44px; display: grid; gap: 28px; }
+.sec-head { display: flex; gap: 16px; align-items: center; padding-top: 12px; border-top: 2px solid var(--deep); }
+.sec-head .num-big { font-size: 2.6rem; min-width: 3.4rem; }
+.slide { display: grid; gap: 14px; min-width: 0; }
+.slide > h3 { font-size: 1.35rem; }
+.sub { color: var(--muted); max-width: 70ch; }
+.muted { color: var(--muted); }
+.card.dark { background: var(--deep); border-color: var(--deep); color: var(--on-deep); }
+.card.dark p, .card.dark li, .card.dark h4 { color: var(--on-deep); }
+.card.dark .tag { color: var(--figure); }
+.card.dark .muted { color: var(--on-deep); opacity: .75; }
+.card h4 { font-family: var(--f-head); font-size: 1.05rem; margin: 0; }
+.big { font-family: var(--f-head); font-size: 1.3rem; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.stack { display: grid; gap: 12px; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) { .grid, .grid.g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .grid, .grid.g4 { grid-template-columns: minmax(0, 1fr); } }
+.pill { width: fit-content; font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--line); color: var(--ink); }
+.pill.teal { background: var(--teal); color: #fff; }
+.pill.amber { background: var(--amber); color: #1F2A2B; }
+.pill.gray { background: var(--muted); color: var(--surface); }
+.stats { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stats.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stats.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .stats, .stats.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .stats, .stats.n4 { grid-template-columns: minmax(0, 1fr); } }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 6px; align-content: start; }
+.num { font-family: var(--f-head); font-weight: 700; font-size: clamp(1.7rem, 3.4vw, 2.3rem); color: var(--teal); line-height: 1.05; overflow-wrap: anywhere; }
+.stat p { font-size: .95rem; }
+.band { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; color: var(--ink); font-size: .95rem; }
+.bul { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; }
+.refs { margin: 0; padding-left: 1.4rem; font-size: .8rem; color: var(--muted); display: grid; gap: 3px; }
+.lit { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; }
+@media (max-width: 760px) { .lit { grid-template-columns: minmax(0, 1fr); } }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+@media (max-width: 900px) { .flow { grid-auto-flow: row; grid-auto-columns: auto; } }
+.flow li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.flow .idx { width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .85rem; }
+.flow b { font-family: var(--f-head); }
+.flow p { font-size: .93rem; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .92rem; }
+th { text-align: left; background: var(--deep); color: var(--on-deep); padding: 10px 12px; font-size: .82rem; letter-spacing: .04em; }
+td { padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+.hub { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; position: relative; }
+.hub .core { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: center; width: 160px; height: 160px; border-radius: 50%; background: var(--deep); color: var(--on-deep); display: grid; place-items: center; text-align: center; font-family: var(--f-head); font-weight: 700; font-size: 1.15rem; padding: 12px; z-index: 1; }
+.spoke { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; gap: 2px; }
+.spoke b { color: var(--teal); }
+.spoke span { font-size: .88rem; color: var(--muted); }
+.hub .s0 { grid-column: 1; grid-row: 1; } .hub .s1 { grid-column: 3; grid-row: 1; } .hub .s2 { grid-column: 3; grid-row: 2; }
+.hub .s3 { grid-column: 3; grid-row: 3; } .hub .s4 { grid-column: 1; grid-row: 3; } .hub .s5 { grid-column: 1; grid-row: 2; }
+@media (max-width: 760px) { .hub { grid-template-columns: minmax(0, 1fr); } .hub .core, .hub .spoke { grid-column: 1 !important; grid-row: auto !important; } .hub .core { width: 100%; height: auto; border-radius: 14px; padding: 16px; } }
+.bars { display: flex; gap: 18px; align-items: flex-end; height: 150px; padding: 8px 4px 0; }
+.bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
+.bar .fill { width: 100%; border-radius: 8px 8px 0 0; }
+.bar span { font-size: .85rem; color: var(--muted); }
+.lane { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; margin-bottom: 12px; }
+.track { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.seg { padding: 10px 12px; border-radius: 10px; color: #fff; font-size: .9rem; font-weight: 600; min-width: 0; }
+.seg.bad { background: var(--rust); } .seg.warn { background: var(--amber); color: #1F2A2B; } .seg.good { background: var(--teal); }
+.save { font-style: italic; color: var(--teal); font-weight: 600; }
+.hb { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 10px; align-items: center; margin: 10px 0; }
+.hbars { display: grid; gap: 4px; }
+.hbar { display: flex; align-items: center; gap: 8px; }
+.hbar i { display: block; height: 16px; border-radius: 4px; min-width: 4px; }
+.hbar span { font-size: .85rem; font-weight: 600; }
+.legend { font-size: .85rem; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.cal { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 3px solid var(--line); display: grid; gap: 12px; }
+.cal li { position: relative; display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; }
+@media (max-width: 520px) { .cal li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+.cal li::before { content: ""; position: absolute; left: -31px; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: var(--muted); border: 3px solid var(--bg); }
+.cal li.amber::before { background: var(--amber); } .cal li.teal::before { background: var(--teal); }
+.cal b { font-family: var(--f-head); }
+#stories .tabs { margin-top: 4px; }
+
+.storytabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 10px max(16px, env(safe-area-inset-left, 0px)); display: flex; gap: 8px; overflow-x: auto; align-items: center; }
+.storytabs .brand { font-family: var(--f-head); font-weight: 700; margin-right: 8px; white-space: nowrap; }
+.storytabs .tab { white-space: nowrap; }
+.intro { display: grid; gap: 22px; padding-top: 30px; }
+.part { display: grid; gap: 14px; }
+.part-label { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); font-weight: 700; }
+.bridge { background: var(--deep); color: var(--on-deep); border-radius: 16px; padding: 22px 24px; display: grid; gap: 8px; }
+.bridge h2 { color: var(--on-deep); }
+.bridge p { color: var(--on-deep); opacity: .85; max-width: 62ch; }
+.chap { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; margin-top: 30px; }
+@media (max-width: 600px) { .chap { grid-template-columns: minmax(0, 1fr); } .rail { display: none; } }
+.rail { display: flex; flex-direction: column; align-items: center; }
+.rail .dotn { width: 36px; height: 36px; border-radius: 50%; background: var(--deep); color: var(--on-deep); font-weight: 700; display: grid; place-items: center; flex: none; }
+.rail .line { flex: 1; width: 3px; background: var(--line); margin-top: 6px; }
+.chap.flagged .dotn { background: var(--amber); color: #1F2A2B; }
+.chap-body { display: grid; gap: 14px; min-width: 0; }
+.chap-body h3 { font-size: 1.3rem; }
+.added { background: var(--surface); border: 1px solid var(--teal); border-radius: 12px; padding: 12px 16px; display: grid; gap: 6px; }
+.added .tag { color: var(--teal); }
+.added ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+.finale { margin-top: 36px; display: grid; gap: 16px; }
+.fin-note { background: var(--surface); border: 2px solid var(--teal); border-radius: 16px; padding: 18px 20px; display: grid; gap: 10px; }
+.fin-note li { padding: 8px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); list-style: none; }
+.fin-note ul { margin: 0; padding: 0; display: grid; gap: 8px; }
+.fin-note li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, 30%); gap: 14px; align-items: center; }
+.fin-note .key { color: var(--rust); font-size: .85rem; font-weight: 600; line-height: 1.35; }
+.fin-note .key i { font-style: normal; margin-right: 4px; }
+.keylegend { margin: 0; font-size: .82rem; color: var(--rust); }
+@media (max-width: 760px) { .fin-note li { grid-template-columns: 1fr; gap: 6px; } .fin-note .key i { display: none; } .fin-note .key::before { content: "\2191 "; } }
+.stage-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 14px; align-items: start; }
+@media (max-width: 900px) { .stage-two { grid-template-columns: minmax(0, 1fr); } }
+
+.hub { position: relative; }
+.hublines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.hub .core, .hub .spoke { position: relative; z-index: 1; }
+.hub .core { box-shadow: 0 0 0 8px var(--bg); }
+
+button.spoke { font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; }
+button.spoke:hover { border-color: var(--teal); }
+button.spoke[aria-pressed="true"] { border-color: var(--teal); background: var(--amber-soft); box-shadow: 0 0 0 2px var(--teal); }
+button.spoke:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.hint { color: var(--muted); font-size: .9rem; text-align: center; }
+.detail { background: var(--surface); border: 2px solid var(--teal); border-radius: 16px; padding: 18px 20px; display: grid; gap: 14px; }
+.detail h3 { font-size: 1.3rem; }
+.detail .sub { color: var(--muted); }
+.detail .go { width: fit-content; }
+
+.ucgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+@media (max-width: 900px) { .ucgrid { grid-template-columns: minmax(0, 1fr); } }
+.uc { gap: 6px; }
+.uc h4 { font-size: 1.15rem; }
+.uc dl { margin: 6px 0 4px; display: grid; gap: 4px; }
+.uc dt { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--teal); margin-top: 6px; }
+.uc dd { margin: 0; font-size: .95rem; }
+.trig { max-width: 820px; gap: 6px; }
+.consult { max-width: 820px; display: grid; gap: 6px; }
+.consult .btn { margin-top: 8px; width: fit-content; }
+.trig .btn { margin-top: 10px; width: fit-content; }
+.uc .btn { width: fit-content; margin-top: 6px; }
+.alertmock { border: 2px solid var(--amber); background: var(--amber-soft); border-radius: 14px; padding: 16px 18px; display: grid; gap: 8px; margin-top: 12px; }
+.alertmock b { font-family: var(--f-head); }
+.alertmock .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.alertmock .acts span { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--amber); font-size: .9rem; font-weight: 600; }
+
+.herobox { gap: 12px; }
+.lens { border-color: var(--teal); }
+.heronote { font-size: .95rem; }
+.jumpf { margin: 0; }
+.linkbtn { appearance: none; background: none; border: 0; padding: 0; font: inherit; color: var(--teal); font-weight: 600; text-decoration: underline; cursor: pointer; }
+.linkbtn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+#story-begins, #research-findings, [id^="ai-"] { scroll-margin-top: 8px; }
+.researchhead { margin-top: 28px; }
+.aisvg { width: 100%; max-width: 340px; height: auto; display: block; margin: 0 auto; }
+.aifig { display: grid; gap: 8px; justify-items: center; padding: 6px 0; }
+.aifig.wide .aisvg { max-width: 460px; }
+.aichain { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.aibox { border: 1px solid var(--teal); border-radius: 10px; padding: 5px 10px; font-size: .85rem; font-weight: 600; background: var(--surface); text-align: center; }
+.aiarr { color: var(--teal); font-weight: 700; }
+.actgroup{margin:18px 0 6px;font-size:15px}
+</style>
+<div class="wrap">
+  <div class="storytabs" role="tablist" aria-label="Stories" id="tabs"><span class="brand">Precision Medication Safety</span></div>
+  <div id="story" aria-live="polite"></div>
+  <footer>
+    <p>The system drafts documentation for clinician review. It does not diagnose and does not recommend treatment. The four patient stories are invented to show how the idea works. Research findings that are not yet published are not shown on this site.</p>
+    <p>Discussion draft, December 2026. <a href="#ai" onclick="window.scrollTo({top:0,behavior:'instant'})">AI &amp; Precision Medicine</a></p>
+  </footer>
+</div>
+<script>
+const h = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const list = a => `<ul class="bul">${a.map(x => `<li>${h(x)}</li>`).join("")}</ul>`;
+const refs = a => `<ol class="refs">${a.map(x => `<li>${h(x)}</li>`).join("")}</ol>`;
+const stats = (items, band) => `<div class="stats n${items.length}">${items.map(s => `<div class="stat"><div class="num">${h(s.n)}</div><p>${h(s.t)}</p></div>`).join("")}</div>${band ? `<p class="band">${h(band)}</p>` : ""}`;
+const lit = (known, gap, rf) => `<div class="lit"><div class="card"><span class="tag">What is known</span>${list(known)}</div><div class="card dark"><span class="tag">The gap</span><p>${h(gap)}</p></div></div>${refs(rf)}`;
+const cards = (items, cls) => `<div class="grid ${cls || ""}">${items.map(c => `<div class="card">${c.tag ? `<span class="pill ${c.pc || ""}">${h(c.tag)}</span>` : ""}<h4>${h(c.h)}</h4><p>${h(c.t)}</p>${c.e ? `<p class="muted">${h(c.e)}</p>` : ""}</div>`).join("")}</div>`;
+const flow = (items, band) => `<ol class="flow">${items.map((c, i) => `<li><span class="idx">${i + 1}</span><b>${h(c.h)}</b><p>${h(c.t)}</p></li>`).join("")}</ol>${band ? `<p class="band">${h(band)}</p>` : ""}`;
+const table = (head, rows, note) => `<div class="tbl"><table><thead><tr>${head.map(x => `<th>${h(x)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${h(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${note ? `<p class="band">${h(note)}</p>` : ""}`;
+const S = (id, title, sub, body) => `<article class="slide" id="${id}"><h3>${h(title)}</h3>${sub ? `<p class="sub">${h(sub)}</p>` : ""}${body}</article>`;
+
+function hub() {
+  const sp = [["Refeeding", "Timing and kidney context"], ["Cognitive impairment", "Emerging signals, dementia as outcome"], ["Documentation", "Source linked, clinician reviewed"], ["Methods and people", "Causal ML and shared methods"], ["Drug safety", "Exposure rises as clearance falls"], ["Kidney injury", "True AKI and its documentation"]];
+  return `<div class="hub"><svg class="hublines" aria-hidden="true"></svg><div class="core">Kidney function</div>${sp.map((s, i) => `<button type="button" class="spoke s${i}" data-k="${h(s[0])}" aria-pressed="false"><b>${h(s[0])}</b><span>${h(s[1])}</span></button>`).join("")}</div><p class="band">Kidney function sits under every spoke. It governs drug clearance, it is what AKI disrupts, and it changes how lab values and biomarkers read.</p>`;
+}
+
+
+const FILMS = { refeeding: "", kidney: "", cognition: "", substance: "" };
+
+const SC = [
+{
+  id: "refeeding", spoke: "Refeeding", tab: "Refeeding", title: "A low phosphate before the feeding order",
+  patient: "Mr. A, 58. In intensive care after weeks of poor intake. Kidney function is reduced.",
+  color: "#2F7F79", days: 6,
+  primary: { name: "Phosphate (mg/dL)", min: 1, max: 4, pts: [[0,3.4],[1,3.1],[2,2.0],[3,1.7],[4,2.1],[5,2.9],[6,3.2]], line: { v: 2.5, label: "Lower limit 2.5" } },
+  secondary: { name: "Creatinine (mg/dL)", min: 0, max: 3, pts: [[0,1.9],[1,2.0],[2,2.2],[3,2.3],[4,2.2],[5,2.0],[6,1.9]] },
+  lanes: [ { n: "IV dextrose", s: 1, e: 6, c: "amber" }, { n: "Formal nutrition", s: 3, e: 6, c: "teal" }, { n: "Phosphate replacement", s: 3, e: 5, c: "muted" } ],
+  flagDay: 2,
+  steps: [
+    { day: 0, cap: "Admission, intensive care", say: "He has barely eaten for three weeks.", props: [],
+      sees: "A timeline opens for Mr. A: labs, drugs and kidney function on one clock. Creatinine is 1.9, so kidney function is reduced.",
+      noise: "Nothing to flag yet." },
+    { day: 1, cap: "Dextrose drip starts for glucose control", say: "No nutrition order yet. Just the drip.", props: ["iv"],
+      sees: "Dextrose is real calorie exposure, even though no one has ordered nutrition.",
+      noise: "A screen that watches nutrition orders sees nothing so far." },
+    { day: 2, cap: "Morning labs", say: "Phosphate is 2.0. That is low.", props: ["iv","alarm"], flag: true,
+      sees: "Phosphate is below the lower limit about a day after calories began, and a day before any feeding order.",
+      noise: "It could be refeeding physiology, kidney function or dialysis. No dialysis has started and creatinine is steady, so the timeline favors calories as the starting point." },
+    { day: 3, cap: "Formal nutrition ordered", say: "Starting feeds now. Phosphate is 1.7.", props: ["iv"],
+      sees: "An alert that waits for the nutrition order would fire only now, a day after the first signal.",
+      noise: "Repeated low value alerts get ignored, so the early flag carries its reason with it." },
+    { day: 5, cap: "Replacement given, labs recover", say: "Phosphate is back to 2.9.", props: ["note"],
+      sees: "The pattern is documented with its timing, so the team can review it.",
+      noise: "This is a laboratory abnormality. The system does not call it refeeding syndrome." }
+  ],
+  note: [
+    { at: 2, k: "A low value, and the point is its timing: it came before formal nutrition.", t: "Phosphate 2.0 mg/dL on Day 2, below the lower limit.", s: "Lab, Day 2" },
+    { at: 2, k: "Calories started on Day 1 but nutrition was ordered Day 3, so an order based screen would miss it.", t: "IV dextrose began Day 1. Formal nutrition was ordered Day 3.", s: "MAR Day 1, Order Day 3" },
+    { at: 2, k: "Kidney context is read with the lab, not ignored.", t: "Creatinine 2.2 mg/dL on Day 2, steady from 1.9 on admission. No kidney replacement therapy recorded.", s: "Lab Days 0 and 2" },
+    { at: 4, k: "States its own limit: a lab finding, not a diagnosis.", t: "This is a laboratory finding. Refeeding syndrome is not diagnosed here.", s: "" }
+  ],
+  cert: "Certainty: moderate. Timing fits, other causes are not excluded.",
+  why: "Definitions of refeeding disagree, and low values often arrive early. A single timeline shows when calories really started and what the kidney was doing at the time."
+},
+{
+  id: "kidney", spoke: "Kidney injury", tab: "Kidney injury", title: "An injury in the labs that the summary leaves out",
+  patient: "Ms. B, 71. After abdominal surgery, in the surgical intensive care unit.",
+  color: "#B5533C", days: 10,
+  primary: { name: "Creatinine (mg/dL)", min: 0, max: 3.5, pts: [[0,0.9],[1,1.0],[2,1.4],[3,2.1],[4,2.8],[5,2.4],[6,1.9],[7,1.5],[8,1.3],[9,1.3],[10,1.3]], line: { v: 0.9, label: "Baseline 0.9" } },
+  secondary: null,
+  lanes: [ { n: "Piperacillin tazobactam", s: 0, e: 6, c: "teal" }, { n: "Vancomycin", s: 0, e: 6, c: "amber" } ],
+  flagDay: 4,
+  steps: [
+    { day: 0, cap: "After surgery", say: "Baseline creatinine is 0.9.", props: [],
+      sees: "The baseline is set from her own earlier results.",
+      noise: "Nothing to flag yet." },
+    { day: 2, cap: "Rounds, second morning", say: "Creatinine is up to 1.4. Two antibiotics are running.", props: ["iv"],
+      sees: "A rise of 0.5 within two days meets the rise criterion for stage 1 injury.",
+      noise: "A small rise can be a real injury or a change in how creatinine is handled. The system keeps both open." },
+    { day: 4, cap: "Peak, nephrology consulted", say: "It is 2.8. I am calling nephrology.", props: ["alarm"], flag: true,
+      sees: "Creatinine is about three times baseline, which meets the stage 3 criterion.",
+      noise: "Urine output and other kidney measures help separate injury from altered creatinine handling. No cause is assigned." },
+    { day: 7, cap: "Recovering", say: "Down to 1.5. Heading the right way.", props: [],
+      sees: "She is recovering but not yet back to baseline.",
+      noise: "Recovery on the timeline matters as much as the peak." },
+    { day: 10, cap: "Discharge summary drafted", say: "The summary says nothing about her kidneys.", props: ["note"],
+      sees: "The record shows stage 3 injury. The draft discharge summary does not mention it.",
+      noise: "Missing documentation does not prove the injury was missed, so this is offered as a draft for the clinician." }
+  ],
+  note: [
+    { at: 2, k: "A trend over days, not one value.", t: "Creatinine 0.9 on Day 0, 1.4 on Day 2 and 2.8 on Day 4.", s: "Lab Days 0, 2, 4" },
+    { at: 2, k: "Meets the stage 3 creatinine criterion, with the numbers shown.", t: "Peak is 3.1 times baseline, meeting the KDIGO stage 3 creatinine criterion.", s: "Lab Day 4" },
+    { at: 2, k: "A specialist saw it, yet the summary can still leave it out.", t: "Nephrology consulted Day 4.", s: "Consult Day 4" },
+    { at: 4, k: "Recovery is shown, so the note says resolving.", t: "Creatinine 1.3 at discharge on Day 10.", s: "Lab Day 10" },
+    { at: 4, k: "A suggestion only. The clinician decides.", t: "Suggested for the discharge summary: acute kidney injury, stage 3, resolving. Follow up kidney function after discharge.", s: "Clinician decides" }
+  ],
+  cert: "Certainty: high on the creatinine criterion. Cause is not assigned.",
+  why: "Injury that appears in the labs but not in the summary is easy to lose at the next visit. A drafted line, linked to its sources, gives the clinician something to confirm instead of something to remember."
+},
+{
+  id: "cognition", spoke: "Cognitive impairment", tab: "Cognitive decline", title: "New confusion, and a dose that no longer fits",
+  patient: "Mr. C, 79. Chronic kidney disease and chronic low back pain. Takes gabapentin every day.",
+  color: "#5B6B6D", days: 8,
+  primary: { name: "Creatinine (mg/dL)", min: 1, max: 3.5, pts: [[0,1.7],[1,1.7],[2,1.9],[3,2.2],[4,2.5],[5,2.5],[6,2.4],[7,2.1],[8,1.9]], line: { v: 1.7, label: "Usual 1.7" } },
+  secondary: null,
+  lanes: [ { n: "Gabapentin 900 mg a day", s: 0, e: 8, c: "rust" }, { n: "Antibiotic for pneumonia", s: 1, e: 6, c: "teal" }, { n: "Haloperidol", s: 5, e: 6, c: "amber" } ],
+  flagDay: 4,
+  steps: [
+    { day: 0, cap: "Clinic visit", say: "Stable on the same dose for months.", props: ["pills"],
+      sees: "Kidney function is about 40 and the dose has matched it for months.",
+      noise: "Nothing to flag yet." },
+    { day: 2, cap: "Admitted with pneumonia", say: "Creatinine is creeping up.", props: ["iv"],
+      sees: "The gabapentin dose has not changed while kidney function begins to fall.",
+      noise: "Acute illness moves creatinine on its own, so the system watches the trend, not one value." },
+    { day: 4, cap: "Night shift, ward", say: "He is confused tonight, and he fell.", props: ["alarm"], flag: true,
+      sees: "Kidney function is now about 25. The dose is above the labeled range for that band, and the confusion began as clearance fell.",
+      noise: "Delirium from infection is just as plausible, and mild cognitive change may already have been there. The system lays out the timeline and states how unsure it is." },
+    { day: 5, cap: "Family at the bedside", say: "He has seen things for a year, and has good days and bad days.", props: ["iv"],
+      sees: "Condition aware check: the history of hallucinations and fluctuating attention fits several explanations. A Lewy body spectrum condition is not diagnosed in the record. Sensitivity to antipsychotics is a documented hazard there, and haloperidol was given overnight.",
+      noise: "An undiagnosed condition can look like a drug signal, so the system asks which explanation fits before it flags." },
+    { day: 8, cap: "Dose matched to kidney function", say: "Clearer this morning.", props: ["note"],
+      sees: "The timeline, the dose and the history now sit in one draft for review.",
+      noise: "Improvement after a dose change supports the signal but does not prove it." }
+  ],
+  note: [
+    { at: 2, k: "The dose stayed constant while kidney function fell. That is the mismatch.", t: "Gabapentin 900 mg per day unchanged from Day 0 to Day 4. Creatinine rose from 1.7 to 2.5 over that time.", s: "Rx, Lab Days 0 to 4" },
+    { at: 2, k: "The confusion appears as clearance fell.", t: "New confusion and a fall documented on Day 4.", s: "Nursing note Day 4" },
+    { at: 3, k: "A second concern: an antipsychotic given where Lewy body disease is possible.", t: "Haloperidol given Day 5. Collateral history of hallucinations and fluctuating attention recorded Day 5. Antipsychotic sensitivity is a documented hazard when Lewy body disease is possible.", s: "MAR Day 5, Note Day 5, consensus criteria, Beers criteria" },
+    { at: 4, k: "Asks for review and does not diagnose.", t: "Not a diagnosis. Suggest clinician review of the gabapentin dose against kidney function, and of antipsychotic use.", s: "" }
+  ],
+  cert: "Certainty: low to moderate. Several explanations remain open.",
+  why: "Cognitive decline is seen through noisy sources. Kidney function, drugs and timing change both what is happening and what the record shows, so each has to be read against the others."
+},
+{
+  id: "substance", spoke: "Drug safety", tab: "Substance use", title: "Drowsy on three drugs, and why that is not a simple story",
+  patient: "Mr. D, 46. Takes methadone for opioid use disorder. Admitted with a leg fracture.",
+  color: "#7A5C2E", days: 6,
+  primary: { name: "Creatinine (mg/dL)", min: 0.5, max: 3, pts: [[0,1.0],[1,1.1],[2,1.6],[3,2.1],[4,1.8],[5,1.4],[6,1.2]], line: { v: 1.0, label: "Baseline 1.0" } },
+  secondary: null,
+  lanes: [ { n: "Methadone, maintenance", s: 0, e: 6, c: "teal" }, { n: "Morphine as needed", s: 1, e: 3, c: "rust" }, { n: "Gabapentin", s: 2, e: 4, c: "amber" } ],
+  flagDay: 3,
+  steps: [
+    { day: 0, cap: "Admission", say: "My clinic gives me methadone every morning.", props: [],
+      sees: "The clinic call confirms the dose. The problem list does not mention opioid use disorder.",
+      noise: "Substance use is often undercoded, so the system reads treatment from medications and calls, not only from diagnoses." },
+    { day: 1, cap: "Pain control", say: "Morphine as needed, please.", props: ["iv"],
+      sees: "Morphine and its metabolites depend on the kidney. Kidney function is still near baseline.",
+      noise: "Nothing to flag yet." },
+    { day: 2, cap: "Nerve pain added", say: "Starting gabapentin too.", props: ["pills"],
+      sees: "A second kidney cleared, sedating drug starts while creatinine climbs to 1.6.",
+      noise: "Each drug alone is common and expected." },
+    { day: 3, cap: "Early morning", say: "He is hard to wake and breathing slowly. Naloxone given.", props: ["alarm"], flag: true,
+      sees: "Drowsiness, slow breathing and falling kidney function line up with stacked kidney cleared drugs on top of methadone.",
+      noise: "Withdrawal, intoxication from outside use and delirium look different on the timeline. Withdrawal would follow a missed dose, and the doses were confirmed and given. Outside use cannot be known." },
+    { day: 6, cap: "Doses adjusted", say: "Awake and talking. Thanks for catching that.", props: ["note"],
+      sees: "Morphine stopped, gabapentin reduced, kidney function recovering, and mental status clear.",
+      noise: "The aim is to find the signal in the noise of substance use. It does not blame any one drug." }
+  ],
+  note: [
+    { at: 0, k: "Opioid use disorder is missing from the problem list, so treatment is read from medications.", t: "Methadone maintenance dose confirmed with the clinic on Day 0. Opioid use disorder is not on the problem list.", s: "Note Day 0" },
+    { at: 3, k: "Two kidney cleared drugs stack while creatinine doubles.", t: "Morphine as needed from Day 1 and gabapentin from Day 2. Creatinine 1.0 on Day 0 and 2.1 on Day 3.", s: "MAR Days 1 and 2, Lab Days 0 and 3" },
+    { at: 3, k: "The event: slow breathing, and naloxone given.", t: "Drowsiness, reduced breathing rate and naloxone given on Day 3.", s: "Nursing note, MAR Day 3" },
+    { at: 3, k: "Argues against withdrawal. Outside use stays unknown.", t: "Methadone doses were given on schedule from Day 0 to Day 3, which argues against withdrawal. Outside use is unknown.", s: "MAR Days 0 to 3" },
+    { at: 4, k: "Flags the risk and blames no single drug.", t: "Flags interaction risk for review. It makes no statement about opioids and memory or dementia.", s: "" }
+  ],
+  cert: "Certainty: moderate. The timing fits, and outside use cannot be ruled out.",
+  why: "Treatment, withdrawal and undercoding all change what a lab or a note means. Reading kidney function and drug timing together keeps the real interaction visible without blaming the person."
+},
+{
+  id: "ibogaine", spoke: "Drug safety", tab: "Ibogaine", title: "Two ordinary prescriptions, one restricted list",
+  patient: "Mr. R, 41, a veteran. Takes buprenorphine for opioid use disorder. Asks to join an ibogaine trial.",
+  color: "#8A4B3A", days: 6,
+  primary: { name: "QTc (ms)", min: 400, max: 480, pts: [[0,432],[1,434],[2,438],[3,452],[4,452],[5,451],[6,450]], line: { v: 450, label: "Illustrative reference 450" } },
+  secondary: null,
+  lanes: [ { n: "Buprenorphine, maintenance", s: 0, e: 6, c: "teal" }, { n: "Bupropion", s: 0, e: 6, c: "amber" }, { n: "Paroxetine", s: 2, e: 6, c: "rust" } ],
+  flagDay: 3,
+  steps: [
+    { day: 0, cap: "Referral", say: "I served, and I want to try the ibogaine program.", props: [],
+      sees: "The trial screening form lists his medicines by class. Bupropion sits under antidepressants and buprenorphine under opioid treatment.",
+      noise: "Substance use and PTSD are often undercoded, so the system reads treatment from medications as well as diagnoses." },
+    { day: 1, cap: "Medication history", say: "I take bupropion for my mood.", props: ["pills"],
+      sees: "Bupropion is a strong CYP2D6 inhibitor. Ibogaine is cleared by that enzyme, and ibogaine carries cardiac risk.",
+      noise: "One common drug is expected. The question is the whole list, not one name." },
+    { day: 2, cap: "A second prescriber", say: "My other doctor started paroxetine for sleep and anxiety.", props: ["pills"],
+      sees: "A second strong inhibitor starts. Two inhibitors together are a larger burden than either alone.",
+      noise: "Each prescription makes sense on its own. Nobody was comparing the list with the trial's restricted medications." },
+    { day: 3, cap: "Screening ECG", say: "They did a heart tracing today.", props: ["alarm"], flag: true,
+      sees: "QTc is 452 ms, up from 432 on Day 0, with two strong inhibitors active.",
+      noise: "QTc moves with heart rate, timing and electrolytes, and one reading is not a diagnosis. His genotype is unknown, and medicines can make a normal metabolizer act like a slow one." },
+    { day: 6, cap: "Trial team review", say: "They want to talk about my medicines before anything else.", props: ["note"],
+      sees: "The draft note lists the inhibitors with dates and sources for the trial team. Any change to treatment is a clinician decision.",
+      noise: "The aim is to find who needs a medication plan before enrollment. It is not to turn anyone away." }
+  ],
+  note: [
+    { at: 0, k: "An ordinary list. The diagnoses are missing, so the medicines tell the story.", t: "Buprenorphine maintenance and bupropion are on the medication list at referral. Opioid use disorder and PTSD are not on the problem list.", s: "Referral form, Note Day 0" },
+    { at: 1, k: "The first strong inhibitor.", t: "Bupropion, a strong CYP2D6 inhibitor, is active on Day 1.", s: "Medication history Day 1" },
+    { at: 2, k: "A second inhibitor. Two together are a larger burden.", t: "Paroxetine, a second strong CYP2D6 inhibitor, started on Day 2.", s: "Prescriptions Day 2" },
+    { at: 3, k: "The heart tracing moves as the inhibitors stack.", t: "QTc 432 ms on Day 0 and 452 ms on Day 3, with two strong inhibitors active.", s: "ECG Days 0 and 3" },
+    { at: 3, k: "Exposure can mimic a slow metabolizer, so genes alone would miss it.", t: "Genotype is not available. Inhibitor exposure can make a normal metabolizer behave like a slow one.", s: "" },
+    { at: 4, k: "Prompts trial team review. It does not decide eligibility.", t: "Flags the medication list for trial team review. It does not diagnose and does not decide eligibility.", s: "" }
+  ],
+  cert: "Certainty: moderate. The exposure is documented, and the ECG reading alone does not settle risk.",
+  why: "A medication list reads as a set of ordinary prescriptions until the trial's own restrictions are laid over it. Following exposure over time, together with the heart tracing, shows who needs a plan before enrollment and leaves the decision with the clinician."
+}
+];
+
+const NS = "http://www.w3.org/2000/svg";
+const $ = (s, r = document) => r.querySelector(s);
+const colorOf = k => ({ amber: "var(--amber)", teal: "var(--teal)", rust: "var(--rust)", muted: "var(--muted)" }[k]);
+let cur = 0, step = 0, timer = null;
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function sceneSVG(sc, st) {
+  const p = st.props || [];
+  const alarm = p.includes("alarm");
+  let o = `<svg viewBox="0 0 380 220" role="img" aria-label="Illustration: ${esc(st.cap)}">`;
+  o += `<rect width="380" height="220" fill="var(--room)"/><rect y="176" width="380" height="44" fill="var(--floor)"/>`;
+  o += `<rect x="112" y="22" width="112" height="62" rx="6" fill="#0E2224" stroke="${alarm ? "var(--amber)" : "var(--teal)"}" stroke-width="3"${alarm ? ' class="blink"' : ""}/>`;
+  const wave = alarm ? "M122 56 L140 56 L146 36 L154 74 L162 48 L172 56 L214 56" : "M122 56 L142 56 L148 46 L154 64 L160 56 L214 56";
+  o += `<path d="${wave}" fill="none" stroke="${alarm ? "var(--amber)" : "#7FD6CC"}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  o += `<rect x="70" y="146" width="200" height="16" rx="4" fill="var(--surface)" stroke="var(--line)"/>`;
+  o += `<rect x="64" y="108" width="10" height="64" rx="3" fill="var(--muted)"/><rect x="266" y="150" width="8" height="26" fill="var(--muted)"/>`;
+  o += `<circle cx="100" cy="128" r="15" fill="var(--figure)"/>`;
+  o += `<rect x="116" y="122" width="146" height="26" rx="12" fill="${sc.color}"/>`;
+  o += `<rect x="12" y="150" width="46" height="26" rx="3" fill="var(--surface)" stroke="var(--line)"/>`;
+  if (p.includes("pills")) o += `<rect x="22" y="136" width="14" height="14" rx="3" fill="var(--amber)"/><rect x="40" y="142" width="10" height="8" rx="2" fill="var(--rust)"/>`;
+  if (p.includes("iv")) o += `<line x1="292" y1="48" x2="292" y2="176" stroke="var(--muted)" stroke-width="3"/><line x1="280" y1="176" x2="304" y2="176" stroke="var(--muted)" stroke-width="3"/><rect x="282" y="44" width="20" height="30" rx="5" fill="var(--amber)" opacity=".85"/><path d="M292 74 L292 110 L270 126" fill="none" stroke="var(--muted)" stroke-width="1.5"/>`;
+  o += `<circle cx="336" cy="98" r="14" fill="var(--figure)"/><rect x="320" y="114" width="34" height="62" rx="12" fill="var(--deep)"/>`;
+  if (p.includes("note")) o += `<rect x="304" y="126" width="26" height="34" rx="3" fill="var(--surface)" stroke="var(--teal)" stroke-width="2"/><path d="M309 136 H325 M309 143 H325 M309 150 H319" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/>`;
+  o += `</svg>`;
+  return o;
+}
+
+function chartSVG(sc, si) {
+  const st = sc.steps[si], day = st.day;
+  const W = 640, L = 56, R = sc.secondary ? 584 : 620, T = 44, PH = 150, B = T + PH;
+  const X = d => L + (d / sc.days) * (R - L);
+  const Y = (v, a) => B - ((v - a.min) / (a.max - a.min)) * PH;
+  const laneTop = B + 40, pitch = 34, H = laneTop + sc.lanes.length * pitch + 4;
+  let o = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline for ${esc(sc.patient)}">`;
+  const P = sc.primary, S = sc.secondary;
+  for (let i = 0; i <= 4; i++) {
+    const v = P.min + (P.max - P.min) * i / 4, y = B - PH * i / 4;
+    o += `<line x1="${L}" y1="${y}" x2="${R}" y2="${y}" stroke="var(--line)"/><text x="${L - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--teal)">${+v.toFixed(1)}</text>`;
+    if (S) { const v2 = S.min + (S.max - S.min) * i / 4; o += `<text x="${R + 8}" y="${y + 4}" font-size="12" fill="var(--rust)">${+v2.toFixed(1)}</text>`; }
+  }
+  o += `<text x="${L}" y="${T - 5}" font-size="12" font-weight="700" fill="var(--teal)">${esc(P.name)}</text>`;
+  if (S) o += `<text x="${R}" y="${T - 5}" text-anchor="end" font-size="12" font-weight="700" fill="var(--rust)">${esc(S.name)}</text>`;
+  const step_ = sc.days > 8 ? 2 : 1;
+  for (let d = 0; d <= sc.days; d += step_) o += `<text x="${X(d)}" y="${B + 18}" text-anchor="middle" font-size="12" fill="var(--muted)">Day ${d}</text>`;
+  if (P.line) { const y = Y(P.line.v, P); o += `<line x1="${L}" y1="${y}" x2="${R}" y2="${y}" stroke="var(--muted)" stroke-dasharray="5 4"/><text x="${R - 4}" y="${y - 5}" text-anchor="end" font-size="12" fill="var(--muted)">${esc(P.line.label)}</text>`; }
+  if (S) {
+    const pts = S.pts.filter(q => q[0] <= day);
+    if (pts.length) o += `<polyline points="${pts.map(q => X(q[0]) + "," + Y(q[1], S)).join(" ")}" fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>`;
+  }
+  const pts = P.pts.filter(q => q[0] <= day);
+  o += `<polyline points="${pts.map(q => X(q[0]) + "," + Y(q[1], P)).join(" ")}" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  pts.forEach((q, i) => { o += `<circle cx="${X(q[0])}" cy="${Y(q[1], P)}" r="${i === pts.length - 1 ? 6 : 3.5}" fill="var(--teal)" stroke="var(--surface)" stroke-width="2"/>`; });
+  const flagIdx = sc.steps.findIndex(s => s.flag);
+  if (flagIdx >= 0 && si >= flagIdx) {
+    const fp = P.pts.find(q => q[0] === sc.flagDay), fx = X(fp[0]), fy = Math.max(Y(fp[1], P) - 30, T - 2);
+    o += `<rect x="${fx - 24}" y="${fy}" width="48" height="20" rx="10" fill="var(--amber)"/><text x="${fx}" y="${fy + 14}" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2A2B">Flag</text>`;
+  }
+  sc.steps.forEach((s, i) => { if (i <= si) { const cx = X(s.day);
+    o += `<circle cx="${cx}" cy="16" r="10" fill="${i === si ? "var(--amber)" : "var(--deep)"}"/><text x="${cx}" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="${i === si ? "#1F2A2B" : "var(--on-deep)"}">${i + 1}</text>`; } });
+  o += `<line x1="${X(day)}" y1="${T}" x2="${X(day)}" y2="${H - 4}" stroke="var(--amber)" stroke-width="2" stroke-dasharray="4 4"/>`;
+  sc.lanes.forEach((ln, i) => {
+    if (ln.s > day) return;
+    const y = laneTop + i * pitch, e = Math.min(ln.e, day);
+    o += `<text x="${L}" y="${y - 4}" font-size="12" font-weight="600" fill="var(--ink)">${esc(ln.n)}</text>`;
+    o += `<rect x="${X(ln.s)}" y="${y}" width="${Math.max(X(e) - X(ln.s), 6)}" height="12" rx="6" fill="${colorOf(ln.c)}"/>`;
+  });
+  o += `</svg>`;
+  return o;
+}
+
+
+
+const EVID = {
+  refeeding: () => `<div class="two"><div class="card"><span class="tag">Research question</span><p>Do low electrolytes appear before formal nutrition begins, and how much do the definition and the observation window change who is flagged?</p></div><div class="card dark"><span class="tag">Status</span><p>An ASPEN 2027 abstract on timing and data quality is accepted. These are laboratory abnormalities, not confirmed refeeding syndrome. Results are not shown on this page.</p></div></div>`,
+  kidney: () => `<div class="two"><div class="card"><span class="tag">Research question</span><p>How often does true kidney injury never reach the discharge summary, and does a drug pair injure the kidney or only change how creatinine behaves?</p></div><div class="card dark"><span class="tag">Status</span><p>Unpublished research. Missing documentation does not prove missed recognition or harm. Results are not shown on this page.</p></div></div>`,
+  cognition: () => trigger({ signal: "Gabapentin dose no longer fits falling kidney function, with new confusion", source: "Drug label and published reports on gabapentin in kidney disease and on dementia risk.", why: "The dose stayed constant while kidney function fell, and a new neurologic event followed.", does: "Lays out the timeline, checks look alike explanations such as infection delirium and Lewy body disease, states how unsure it is, and asks a clinician to review the dose." }) + `<div class="two"><div class="card"><span class="tag">Research question</span><p>Do health records show more dementia after starting a gabapentinoid because of the drug, the pain, the kidney or the other medications, and does the choice of comparison group change the answer?</p></div><div class="card dark"><span class="tag">Status</span><p>Earlier preprint findings are being reassessed through an expanded research program. This summary describes the research question rather than treating prior estimates as current results.</p></div></div>`,
+  substance: () => cards([{ h: "Kidney clearance", t: "Morphine and codeine metabolites and meperidine can build up as kidney function falls. Fentanyl and methadone depend less on the kidney." }, { h: "Enzyme interactions", t: "Strong CYP2D6 inhibitors change how codeine and tramadol act, so the same dose can mean a different effect." }, { h: "Added sedation", t: "Gabapentinoids, benzodiazepines and other sedating drugs add to opioid effects, and gabapentinoids are kidney cleared too." }], "g3") + `<div class="two"><div class="card"><span class="tag">Noise from OUD and SUD context</span>${list(["Withdrawal and intoxication can look like altered mental status", "Treatment with methadone or buprenorphine changes the baseline", "Substance use is often undercoded, and polysubstance use is common"])}</div><div class="card dark"><span class="tag">Outcomes watched</span><p>Altered mental status, delirium, falls, naloxone use and respiratory events</p><p class="muted">Proposed probe, no results yet.</p></div></div>` + `<div class="two"><div class="card"><span class="tag">Research question</span><p>Where do kidney dependent opioids, enzyme interactions and added sedatives create risk, apart from the noise of substance use?</p></div><div class="card dark"><span class="tag">Status</span><p>Restricted medications work in people with opioid use disorder is unpublished and not shown here. The opioid probes are proposed, with no results yet.</p></div></div>`
+};
+const NEXT = {
+  refeeding: "Most developed. Next: test timing and kidney context in clinical research data with hourly inpatient detail.",
+  kidney: "Developed. Next: link documentation gaps to later outcomes, and test the vancomycin pair with other kidney measures.",
+  cognition: "Next step. Working hypothesis, to be tested with kidney function staged data.",
+  substance: "Early. Proposed probes comparing kidney dependent and independent opioids across kidney function bands.",
+  ibogaine: "Developing. A letter in Military Medicine is published. Next: restricted medications, cardiac outcomes and a screening approach."
+};
+
+
+
+const person = (x, y, c) => `<g transform="translate(${x} ${y})"><circle cx="10" cy="7" r="6" fill="${c}"/><path d="M0 34 C0 19 20 19 20 34 Z" fill="${c}"/></g>`;
+function aiAverageSVG() {
+  const c = "var(--muted)";
+  return `<svg viewBox="0 0 200 84" class="aisvg" role="img" aria-label="Six patients combined into one average"><g>${[0, 1, 2, 3, 4, 5].map(i => person(8 + i * 30, 4, c)).join("")}</g><path d="M8 52 Q8 62 18 62 L172 62 Q182 62 182 52" fill="none" stroke="var(--teal)" stroke-width="2.5"/><line x1="95" y1="62" x2="95" y2="72" stroke="var(--teal)" stroke-width="2.5"/><circle cx="95" cy="76" r="5" fill="var(--teal)"/></svg>`;
+}
+function aiProfilesSVG() {
+  const cols = ["var(--teal)", "#4F6BD8", "#8A5FC4"], xs = [20, 105, 190];
+  return `<svg viewBox="0 0 250 150" class="aisvg" role="img" aria-label="Patients split into profiles by combinations of characteristics"><circle cx="125" cy="9" r="6" fill="var(--ink)"/>${xs.map(x => `<line x1="125" y1="9" x2="${x + 20}" y2="60" stroke="var(--muted)" stroke-width="2"/>`).join("")}${xs.map((x, i) => `<circle cx="${x + 20}" cy="60" r="5" fill="${cols[i]}"/><g>${person(x, 76, cols[i])}${person(x + 22, 76, cols[i])}</g><rect x="${x - 4}" y="72" width="52" height="42" rx="8" fill="none" stroke="${cols[i]}" stroke-width="1.5" stroke-dasharray="4 3"/>`).join("")}</svg>`;
+}
+function aiTreesSVG() {
+  const ln = (a, b, c, d) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--muted)" stroke-width="2"/>`, nd = (x, y, c) => `<circle cx="${x}" cy="${y}" r="6" fill="${c}"/>`;
+  const tree = o => `${ln(o + 30, 10, o + 10, 42)}${ln(o + 30, 10, o + 50, 42)}${ln(o + 10, 42, o + 3, 74)}${ln(o + 10, 42, o + 18, 74)}${ln(o + 50, 42, o + 43, 74)}${ln(o + 50, 42, o + 58, 74)}${nd(o + 30, 10, "var(--ink)")}${nd(o + 10, 42, "var(--ink)")}${nd(o + 50, 42, "var(--ink)")}${nd(o + 3, 76, "var(--teal)")}${nd(o + 18, 76, "#4F6BD8")}${nd(o + 43, 76, "#8A5FC4")}${nd(o + 58, 76, "var(--teal)")}`;
+  return `<svg viewBox="0 0 330 92" class="aisvg" role="img" aria-label="Many small decision trees combined">${tree(0)}${tree(90)}${tree(180)}<text x="262" y="52" font-size="24" fill="var(--muted)">=</text><rect x="285" y="22" width="40" height="52" rx="8" fill="none" stroke="var(--teal)" stroke-width="2"/></svg>`;
+}
+function aiKidneySVG() {
+  return `<svg viewBox="0 0 300 100" class="aisvg" role="img" aria-label="Illustrative kidney function falling over time with a flag for review"><polyline points="10,16 70,22 130,36 190,56 250,76 292,88" fill="none" stroke="var(--teal)" stroke-width="3"/><circle cx="190" cy="56" r="6" fill="var(--amber)"/><line x1="190" y1="56" x2="190" y2="14" stroke="var(--amber)" stroke-width="2"/><path d="M190 14 L222 22 L190 30 Z" fill="var(--amber)"/><line x1="10" y1="94" x2="292" y2="94" stroke="var(--line)" stroke-width="2"/></svg>`;
+}
+const chain = a => `<div class="aichain">${a.map((x, i) => `${i ? '<span class="aiarr" aria-hidden="true">&rarr;</span>' : ""}<span class="aibox">${h(x)}</span>`).join("")}</div>`;
+function aiPage() {
+  return `<div class="intro">
+    <div class="part herobox"><div class="eyebrow">AI &amp; Precision Medicine</div><h1>Beyond the average patient</h1>
+      <p class="lead">Opportunities to prevent dementia may be missed because we do not know which patients are most likely to benefit or when treatment should begin.</p>
+      <p class="band lens"><b>Kidney lens.</b> Kidney function changes drug exposure, lab values and who may be at risk, so it is a common input across these examples.</p>
+      <p class="muted">Preliminary observational GLP-1 research motivates investigation of treatment heterogeneity. EVOKE and EVOKE+ examined progression in symptomatic, amyloid confirmed Alzheimer disease and did not show a slowing of progression. Incidence and progression are distinct questions.</p></div>
+    <div class="part" id="ai-causal"><span class="part-label">Flagship example, causal AI</span><span class="pill amber">Proposed research</span>
+      <div class="two"><div class="card"><span class="tag">Conventional analysis</span><div class="aifig">${aiAverageSVG()}</div><p>One overall adjusted association between GLP-1 and DPP-4 initiation.</p><p class="muted">The average effect may obscure heterogeneity.</p></div>
+      <div class="card"><span class="tag">Causal machine learning</span><div class="aifig">${aiProfilesSVG()}</div><p>Causal forests explore combinations of patient characteristics that may modify treatment effects.</p><p class="muted">Profiles are illustrative. No ranking of groups is implied.</p></div></div>
+      <div class="card"><span class="tag">How causal forests work, in one picture</span><div class="aifig wide">${aiTreesSVG()}</div><p>Many small decision trees each split patients by their characteristics. Combining them shows where the difference between treatments may change.</p></div>
+      ${chain(["Assess stability", "Measured confounding", "Competing mortality", "Absolute risk differences", "Prioritize future prevention trials"])}
+      <p class="band"><b>Status.</b> Proposed research. This does not imply a validated model, a causal finding or an awarded fellowship. No numerical effects are shown.</p></div>
+    <div class="part"><span class="part-label">Three supporting examples and precision medicine</span>
+      <div class="grid g4">
+        <div class="card" id="ai-predictive"><span class="tag">Predictive AI</span><h4>Refeeding</h4><div class="aifig">${chain(["Data quality", "Model complexity"])}${chain(["Risk prediction"])}</div><p>Can better timing and data quality improve risk prediction? An ASPEN 2027 abstract compares data quality with model complexity.</p><span class="pill amber">Abstract accepted</span><p class="muted">Not a validated bedside model.</p><button type="button" class="btn go2" data-tab="refeeding">Refeeding story</button></div>
+        <div class="card" id="ai-clinical"><span class="tag">Clinical AI</span><h4>Renal aware surveillance</h4><div class="aifig">${aiKidneySVG()}</div><p>Combine longitudinal data, clinical rules, proposed models and clinician review.</p><span class="pill gray">Proposed</span><p class="muted">Illustrative, not patient data.</p><button type="button" class="btn go2" data-tab="kidney">Kidney injury story</button></div>
+        <div class="card" id="ai-generative"><span class="tag">Generative AI</span><h4>Ibogaine evidence synthesis</h4><div class="aifig">${chain(["Screen", "Extract", "Researcher verifies"])}</div><p>AI assisted screening and extraction of the literature, with researcher verification and reproducible analysis.</p><span class="pill amber">In development</span><p class="muted">Not a formal validation of the AI.</p><button type="button" class="btn go2" data-tab="ibogaine">Ibogaine story</button></div>
+        <div class="card" id="ai-precision"><span class="tag">Precision medicine</span><h4>Why patients differ</h4><div class="aifig">${chain(["Genetics", "Physiology", "Drug exposure"])}${chain(["Susceptibility"])}</div><p>Genetics, physiology and drug exposure may help explain susceptibility.</p><span class="pill gray">Exploratory</span><button type="button" class="btn go2" data-tab="drugsafety">Drugs as probes</button></div>
+      </div></div>
+    <p class="band">Real world evidence prioritizes and informs trials. It does not replace randomized confirmation.</p>
+  </div>`;
+}
+
+const ACT = {"groups": [["Published and accepted", [["Data quality versus algorithm complexity in refeeding syndrome prediction", "Refeeding and nutrition", "ASPEN 2027", "Accepted"], ["Timing of electrolyte abnormalities relative to nutrition orders in critically ill adults", "Refeeding and nutrition", "ASPEN 2027", "Accepted"], ["Prevalence of refeeding syndrome in critically ill adults", "Refeeding and nutrition", "ASPEN 2027", "Accepted"], ["Letter to the editor responding to Zigler et al. on ibogaine and CYP2D6", "Ibogaine", "Military Medicine", "Published"]]], ["Submitted", [["Predictors of willingness to participate in clinical trials", "Clinical trial recruitment", "International Communication Association 2027", "Submitted"], ["Prevalence and risk factors of refeeding syndrome", "Refeeding and nutrition", "Journal not named", "Submitted"]]], ["In preparation", [["Formal nutrition initiation as a late marker of caloric exposure in critically ill adults", "Refeeding and nutrition", "JPEN (target)", "Preparing for submission"], ["Acute kidney injury missing from discharge summaries after surgical ICU care", "Kidney injury", "Journal to be chosen", "In preparation"], ["Vancomycin combinations and creatinine trajectories", "Antibiotic safety", "Not yet chosen", "Active research"], ["Gabapentinoids and dementia: the effect of comparator choice, diagnostic timing and definitions", "Cognitive safety and dementia", "JAMA Network Open (potential)", "Working draft"], ["Inherited modifiers of the gabapentinoid and calcium channel blocker association", "Genetics", "Journal to be chosen", "In preparation"], ["Systematic review of ibogaine heart safety with adverse event report analysis", "Ibogaine", "Journal of Opioid Management", "Manuscript"], ["Restricted medications among people with opioid use disorder who may qualify for ibogaine trials", "Ibogaine", "Journal to be chosen", "Approaching submission"], ["Predictors of willingness to participate in clinical trials, journal manuscript", "Clinical trial recruitment", "Journal to be chosen", "Approaching submission"], ["Data quality versus algorithm complexity in refeeding syndrome prediction, manuscript", "Refeeding and nutrition", "Journal to be confirmed", "Manuscript"], ["Cardiac Safety of Ibogaine in Adults: A Systematic Review and Meta-Analysis", "Ibogaine", "Not yet chosen", "In development"]]], ["Planned abstracts", [["Gabapentinoids versus noninitiators, full Medicare analysis", "Cognitive safety and dementia", "AAIC 2027 (planned)", "Planned"], ["GLP 1 receptor agonists and incident dementia, Medicare target trial emulation", "Dementia prevention", "AAIC 2027 (planned)", "Planned"], ["Autism and dementia, US arm, AAIC 2027 abstract", "Autism and dementia", "AAIC 2027 (planned)", "Planned"]]], ["Research concepts and proposals", [["Degarelix versus GnRH agonists: comparative cardiovascular safety", "Oncology and ADT", "Not yet chosen", "Design finalized"], ["Acute cognitive safety, dementia definitions and reversibility", "Cognitive safety and dementia", "Not yet chosen", "Proposed"], ["Calcium channel blocker interactions and medication sequence", "Cognitive safety and dementia", "Not yet chosen", "Proposed"], ["Sustained gabapentinoid exposure", "Cognitive safety and dementia", "Not yet chosen", "Proposed"], ["Renal susceptibility and dosing", "Cognitive safety and dementia", "Not yet chosen", "Proposed"], ["Medication burden across substance use disorders and clinical trial eligibility", "Substance use", "Not yet chosen", "Proposed"], ["AI assisted prediction of screening barriers for ibogaine trials", "Ibogaine", "Not yet chosen", "Proposed"], ["Acute kidney injury across transitions of care, and methods", "Kidney injury", "Not yet chosen", "Proposed"], ["Coding versus discharge summary discordance", "Kidney injury", "Not yet chosen", "Potential"], ["Renal kinetic phenotyping", "Antibiotic safety", "Grant development", "Research and grant development"], ["Functional genomics follow up of candidate genes in dementia susceptibility", "Genetics", "Not yet chosen", "Proposed"], ["GLP 1 pharmacogenomics", "Dementia prevention", "Not yet chosen", "Conditional"], ["Heterogeneity of GLP 1 benefit, vascular disease and baseline BMI", "Dementia prevention", "Not yet chosen", "Proposed"], ["Autism and dementia, US replication and methods", "Autism and dementia", "Not yet chosen", "Proposed"], ["Androgen deprivation therapy switching and treatment strategies", "Oncology and ADT", "Not yet chosen", "Proposed"], ["Individualized cardiovascular risk with degarelix", "Oncology and ADT", "Not yet chosen", "Proposed"], ["Time aware, renal aware surveillance and clinician review of drafted documentation", "Clinical informatics", "Not yet chosen", "Prototype, proposed validation"]]], ["Earlier preprints, being reassessed", [["Earlier preprint on concurrent calcium channel blocker use", "Cognitive safety and dementia", "Preprint", "Preprint, reassessed"], ["Earlier preprint on renal susceptibility", "Cognitive safety and dementia", "Preprint", "Preprint, reassessed"], ["Earlier preprint on discontinuation and reversibility", "Cognitive safety and dementia", "Preprint", "Preprint, reassessed"], ["Earlier preprint on medication sequence", "Cognitive safety and dementia", "Preprint", "Preprint, reassessed"]]]], "confs": [["ASPEN 2027", "Conference, Feb 13 to 16, 2027, Hyatt Regency Chicago, in person and virtual", "Abstracts accepted"], ["AAIC 2027", "Conference, Jul 18 to 21, 2027, Chicago and online", "Three abstracts planned"], ["ISPE 2027", "Conference, Aug 21 to 25, 2027, Seattle Convention Center", "Abstract planned"], ["Brain Health Institute Symposium", "Invited oral presentation on ibogaine research", "Date to be confirmed"], ["FDA public hearing on psychedelic drugs", "Regulatory science, oral statement (virtual)", "Delivered, September 14, 2026"], ["Senator Andy Kim research presentation", "Policy engagement, virtual. Not a scientific conference. No endorsement is implied.", "Completed, December 2026"], ["Clinical Trial Day 2027", "Invitation, May 20, 2027", "Participation to be confirmed"], ["ICA 2027, 77th Annual International Communication Association Conference", "Conference, Jun 3 to 7, 2027, Glasgow, Scotland", "Abstract submitted"]], "dates": [["Jan 6, 2027", "PCORI letter of intent targeted"], ["Jan 11", "AAIC 2027 Original abstract deadline"], ["Jan 13", "ICA 2027 acceptance notices expected"], ["Jan 21", "BMIHAI pre selection notices"], ["Feb 13 to 16", "ASPEN 2027, Chicago"], ["Feb 15", "ISPE 2027 abstract submission deadline"], ["Mar 5", "BMIHAI full applications due"], ["May 11", "PAIR fellowship award notice"], ["May 20", "Clinical Trial Day 2027, invitation"], ["Jun 3 to 7", "ICA 2027, Glasgow"], ["Jul 18 to 21", "AAIC 2027, Chicago"], ["Aug 21 to 25", "ISPE 2027, Seattle"]], "grants": [{"status": "Funded", "color": "teal", "title": "NJ ACTS pilot grant", "desc": "Supports early development of the renal aware and drug safety program."}, {"status": "Funded", "color": "teal", "title": "NIH R01: autism and Alzheimer risk", "desc": "An international collaboration studying what happens to cognition as autistic adults age. The program includes a US arm that uses Medicare, Medicaid and commercial claims. My role is data analyst on the US arm. I am a contributing researcher, not the principal investigator."}, {"status": "Letter of intent submitted", "color": "amber", "title": "BMIHAI pilot: time aware, renal aware ICU surveillance", "desc": "A pilot to build a clinician reviewed ICU reference set and test a source linked summary prototype for electrolyte surveillance in kidney disease. A letter of intent has been submitted. A full application has not been submitted."}, {"status": "Letter of intent submitted", "color": "amber", "title": "BMIHAI PAIR fellowship: causal AI and dementia", "desc": "Postdoctoral fellowship asking which patients differ in dementia incidence after starting a GLP 1 drug versus a DPP 4 inhibitor. A letter of intent has been submitted. A full application has not been submitted."}, {"status": "Letter of intent planned", "color": "gray", "title": "PCORI letter of intent", "desc": "A patient centered application on real world medication safety. Scope still being settled. A letter of intent is planned. Nothing has been submitted."}]};
+function activityPage() {
+  const pc = c => c === "teal" ? "teal" : c === "amber" ? "amber" : "gray";
+  return `<div class="part herobox"><div class="eyebrow">Precision medication safety</div><h1>Research activity</h1>
+    <p class="lead">Publications, abstracts, conferences, funding and key dates for this research program, grouped by how far along each item is.</p>
+    <p class="muted heronote">Items that are planned, proposed or in preparation are not results. Nothing here is a finding unless it is published.</p></div>
+    <div class="part"><span class="part-label">Funding and applications</span><div class="grid">${ACT.grants.map(g => `<div class="card"><span class="pill ${pc(g.color)}">${h(g.status)}</span><h4>${h(g.title)}</h4><p>${h(g.desc)}</p></div>`).join("")}</div></div>
+    <div class="part"><span class="part-label">Publications and abstracts</span>${ACT.groups.map(g => `<h3 class="actgroup">${h(g[0])}</h3>${table(["Work", "Area", "Venue", "Status"], g[1], g[0].indexOf("preprints") === 0 ? "Earlier preprint findings are being reassessed through an expanded research program. This summary describes the research question rather than treating prior estimates as current results." : "")}`).join("")}</div>
+    <div class="part"><span class="part-label">Conferences and engagements</span>${table(["Event", "Details", "Status"], ACT.confs)}</div>
+    <div class="part"><span class="part-label">Key dates</span>${table(["Date", "Item"], ACT.dates, "Dates are targets or expected notices and may change.")}</div>`;
+}
+const TAB_OF = new Proxy({}, { get: (_, k) => { const i = SC.findIndex(s => s.spoke === k); return i >= 0 ? i : undefined; } });
+const DETAIL = {
+  "Refeeding": () => ({ sub: "Timing and kidney context. Most developed.", body: `<div class="two"><div class="card"><span class="tag">Research question</span><p>Do low electrolytes appear before formal nutrition begins?</p></div><div class="card dark"><span class="tag">Status</span><p>An ASPEN 2027 abstract is accepted. Laboratory abnormalities, not confirmed refeeding syndrome.</p></div></div>` }),
+  "Kidney injury": () => ({ sub: "True AKI and its documentation. Developed.", body: `<div class="two"><div class="card"><span class="tag">Research question</span><p>How often does kidney injury never reach the discharge summary?</p></div><div class="card dark"><span class="tag">Status</span><p>Unpublished. Missing documentation does not prove missed recognition or harm.</p></div></div>` }),
+  "Drug safety": () => ({ sub: "Exposure rises as clearance falls. Drugs are used as probes.", body: flow([{ h: "Mechanism", t: "Which pairs share a clearance route, a toxic target or an interaction?" }, { h: "Candidate pairs", t: "Combinations already in use, ranked by mechanism and prior reports" }, { h: "Kidney stress test", t: "Compare effects across kidney function bands and care settings" }, { h: "Evidence", t: "Target trial emulation, weighting, negative controls, cross source checks" }, { h: "Decision", t: "Advance, hold or drop before a larger study" }], "First worked example: vancomycin plus piperacillin tazobactam, asking whether it injures the kidney or only changes how creatinine behaves. Preliminary, results not shown. Opioid probes are proposed, with no results yet.") }),
+  "Cognitive impairment": () => ({ sub: "Emerging signals, dementia as the long term outcome. Next step.", body: consult(LESSON_LIST, "Lessons from our gabapentinoid work. For examples like:") }),
+  "Documentation": () => ({ sub: "Evidence found in the record should end up in the record.", body: `<div class="two"><div class="card"><span class="tag">Guardrails</span>${list(["Summarizes verified, time stamped facts only", "Does not diagnose or infer unsupported causes", "Every statement links to its source", "A clinician confirms what is recorded"])}</div><div class="card dark"><p class="big">Spot the concern, then document it for clinician review.</p><p class="muted">Tested offline first: 50 to 75 cases comparing language model summaries, fixed field templates and existing discharge summaries.</p></div></div>` }),
+  "Methods and people": () => ({ sub: "The methods that serve every other spoke.", body:
+    `<div class="part"><span class="part-label">Technology build out</span>${cards([{ h: "Data", t: "Medicare, clinical research data warehouses, MIMIC IV, All of Us" }, { h: "One method set", t: "GLP-1 and dementia; kidney drug safety in large clinical datasets" }, { h: "Design", t: "Target trial emulation, stabilized weighting, censoring weights" }, { h: "Learning", t: "Gradient boosted survival, causal forests, kinetic phenotypes of kidney function" }, { h: "Language", t: "Offline language models drafting source linked summaries" }, { h: "Safeguards", t: "Clinician review, approved environments, stated uncertainty" }], "g3")}<p class="band">Same designs, new questions, so each program strengthens the others.</p></div>` })
+};
+let hubSel = null;
+function showDetail(k) {
+  hubSel = k;
+  document.querySelectorAll("button.spoke").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false"));
+  const box = document.getElementById("hubdetail"); if (!box) return;
+  const d = DETAIL[k](), tab = TAB_OF[k];
+  box.innerHTML = `<h3>${h(k)}</h3><p class="sub">${h(d.sub)}</p>${d.body}${tab !== undefined && tab !== cur ? `<button type="button" class="btn go" data-tab="${tab}">Read the ${h(SC[tab].tab.toLowerCase())} story</button>` : ""}`;
+  const g = box.querySelector(".go"); if (g) g.onclick = () => pick(+g.dataset.tab, true);
+  bindGo2();
+}
+function bindHubs() {
+  document.querySelectorAll("button.spoke").forEach(b => b.onclick = () => showDetail(b.dataset.k));
+  showDetail(hubSel && DETAIL[hubSel] ? hubSel : SC[cur].spoke);
+}
+
+function stress() {
+  const b = [["Normal", 38, "var(--teal)"], ["Reduced", 66, "var(--amber)"], ["Failing", 94, "var(--rust)"]];
+  return `<div class="two"><div class="card"><span class="tag">Drug exposure from the same dose</span><div class="bars">${b.map(x => `<div class="bar"><div class="fill" style="height:${x[1]}%;background:${x[2]}"></div><span>${x[0]}</span></div>`).join("")}</div><p class="muted">Kidney function. Illustration, not data.</p></div><div class="card"><span class="tag">Proposed logic</span><p><b>Amplify.</b> Reduced clearance raises exposure, so a real drug effect should appear sooner and stronger.</p><p><b>Test.</b> A hypothesis that does not strengthen as kidney function falls can be deprioritized pending better evidence.</p><p><b>Save.</b> Testing in existing records first spares time and money before trials or new data collection.</p></div></div>`;
+}
+function pitch() {
+  return `<div class="card"><div class="lane"><b>Trial first</b><div class="track"><span class="seg bad" style="flex:1">Design, enroll and follow a new trial before learning whether a pair is unsafe</span></div></div><div class="lane"><b>Probe first</b><div class="track"><span class="seg warn" style="flex:.27">Probe existing records</span><span class="seg good" style="flex:.4">Smaller, better informed trial</span><span class="save">Time and cost saved</span></div></div></div>` + cards([{ h: "Screen many pairs", t: "Test drug combinations in existing records at a small fraction of the cost of a trial." }, { h: "Find harm early", t: "Catch safety problems before participants are exposed, especially with impaired kidneys." }, { h: "Inform the trial", t: "Use what the probes show to shape eligibility, dosing and safety monitoring." }]) + `<p class="muted">Illustration of the logic, not measured savings.</p>`;
+}
+function ibo() {
+  return `<div class="two"><div class="card"><span class="tag">Research question</span><p>How often do people who might join ibogaine trials already take medicines that change how the body handles it, and would genotype alone catch that?</p></div><div class="card dark"><span class="tag">Status</span><p>Restricted medications work in people with opioid use disorder is unpublished and not shown here.</p></div></div>`;
+}
+function surveil() {
+  return `<div class="two"><div class="card"><svg viewBox="0 0 420 230" role="img" aria-label="Mock timeline: kidney function falls after drug B is added and a rise is flagged"><text x="10" y="18" font-size="12" fill="var(--muted)">Kidney function</text><path d="M10 34 L170 40 L260 90 L400 128" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/><line x1="228" y1="26" x2="228" y2="214" stroke="var(--amber)" stroke-width="2" stroke-dasharray="4 4"/><text x="234" y="38" font-size="12" fill="var(--amber)">Drug B added</text><text x="10" y="150" font-size="12" fill="var(--muted)">Drug A</text><rect x="64" y="140" width="340" height="12" rx="6" fill="var(--teal)" opacity=".6"/><text x="10" y="178" font-size="12" fill="var(--muted)">Drug B</text><rect x="228" y="168" width="176" height="12" rx="6" fill="var(--amber)"/><text x="10" y="208" font-size="12" fill="var(--muted)">Creatinine</text><circle cx="330" cy="204" r="8" fill="var(--rust)"/><text x="344" y="208" font-size="12" fill="var(--rust)">Rise flagged</text></svg><p class="muted">Illustrative mock, not patient data.</p></div><div class="card"><span class="tag">Demo scope</span>${list(["One drug pair on one patient timeline", "Flag when kidney function falls as the pair starts", "Source linked draft note for clinician review"])}<p class="muted">Runs inside approved environments.</p></div></div>`;
+}
+
+function consult(items, lead) {
+  return `<div class="card consult"><span class="tag">Consult the emerging risk register</span><p>${h(lead || "For examples like:")}</p>${list(items)}<button type="button" class="btn go2" data-tab="emerging">Open the register</button></div>`;
+}
+const LESSON_LIST = ["The comparison group changes the answer", "An early diagnosis may be confusion or delirium that can improve, not progressive dementia", "Starting a drug and staying on it are different questions", "Kidney function and dose have to be measured, not guessed from a diagnosis"];
+const CONSULT = {
+  refeeding: ["Low electrolytes can appear before formal nutrition begins", "Kidney replacement therapy changes the same electrolyte trajectories"],
+  kidney: ["Vancomycin with piperacillin tazobactam: kidney injury, or only a change in how creatinine behaves", "Acute kidney injury that never reaches the discharge summary"],
+  cognition: LESSON_LIST,
+  substance: ["Opioids with gabapentinoids and added sedation", "Strong CYP2D6 inhibitors that change how codeine and tramadol act"],
+  ibogaine: ["Strong CYP2D6 inhibitors among people who might join ibogaine trials", "Medicines that make a normal metabolizer act like a slow one"]
+};
+function trigger(o) {
+  return `<div class="card uc trig"><span class="pill amber">Emerging risk review triggered</span><h4>${h(o.signal)}</h4><dl><dt>Where the signal comes from</dt><dd>${h(o.source)}</dd><dt>Why it fired here</dt><dd>${h(o.why)}</dd><dt>What the review does</dt><dd>${h(o.does)}</dd></dl><button type="button" class="btn go2" data-tab="emerging">Open the emerging risk register</button></div>`;
+}
+function emerging() {
+  return `<div class="intro">
+    <div class="part"><div class="eyebrow">Emerging risk</div><h1>One place for new safety signals</h1>
+      <p class="lead">New safety signals do not arrive in one place. They come from adverse event reports, the literature, regulators and our own records. This register keeps them together, with where each came from and what has been done about it.</p></div>
+    <div class="part"><span class="part-label">Where signals come from</span>${cards([{ h: "Adverse event reports", t: "FAERS and similar systems show what to look at. They cannot show how often it happens." }, { h: "Published literature", t: "Cohort studies, trials, systematic reviews and case reports." }, { h: "Regulators and labels", t: "Safety communications, label changes, and criteria such as Beers and consensus criteria." }, { h: "Our own records", t: "Patterns that appear when kidney function and drug timing are read together." }])}</div>
+    <div class="part"><span class="part-label">Lessons from the gabapentinoid work</span>${cards([{ h: "The comparison group changes the answer", t: "Comparing users with people who never used the drug is not the same as comparing them with similar patients who have not started yet. The first can overstate an association." }, { h: "An early diagnosis may not be dementia", t: "New confusion or delirium after a medication change, or a diagnosis made at the visit where a drug is started, can be recorded as dementia. Records alone cannot separate these from progressive disease, or show whether symptoms improved." }, { h: "Starting and staying are different questions", t: "A drug's risk at the start can differ from its risk after years of use, and each needs its own design." }, { h: "Kidney function has to be measured", t: "A diagnosis code for kidney disease says little about clearance. Dose has to be read against measured kidney function over time." }, { h: "Data sources can disagree", t: "Claims and health records capture different people and different events, so a signal should hold in more than one source before anyone acts." }, { h: "Negative controls keep us honest", t: "Outcomes a drug should not affect, such as cataract, show when recognition or confounding, rather than the drug, is driving a result." }], "g3")}</div>
+    <div class="part"><span class="part-label">How a signal is handled</span>${flow([{ h: "Detect", t: "New reports, papers and notices are logged with their source and date." }, { h: "Qualify", t: "Check the source, the timing and the kidney context before anything is escalated." }, { h: "Review triggered", t: "A patient timeline that matches the signal opens a documented review for a clinician." }, { h: "Probe", t: "Test the signal in existing records, across kidney function bands and data sources." }, { h: "Decide", t: "Monitor, validate, alert or drop, and record why." }])}</div>
+    <div class="part"><span class="part-label">The register</span>${table(["Signal", "Where it comes from", "Status", "Story"], [
+      ["Gabapentin dose above the labeled range for falling kidney function", "Drug label, published reports", "Review triggered", "Cognitive decline"],
+      ["Gabapentin and dementia risk", "Published observational studies", "Probing", "Drugs as probes"],
+      ["GLP-1 drugs and dementia risk", "Published studies and trials", "Probing", "Drugs as probes"],
+      ["Antipsychotic sensitivity when Lewy body disease is possible", "Consensus criteria, Beers criteria", "Condition aware check", "Cognitive decline"],
+      ["Vancomycin with piperacillin tazobactam and creatinine rises", "Published pooled analyses", "Probing", "Kidney injury"],
+      ["Opioids with gabapentinoids and added sedation", "FDA safety communication", "Proposed", "Substance use"],
+      ["Strong CYP2D6 inhibitors among people who might join ibogaine trials", "FAERS analysis and literature", "Measuring", "Ibogaine"],
+      ["Low electrolytes before formal nutrition begins", "Consensus guidelines", "Studying timing", "Refeeding"],
+      ["Early cognitive symptoms after a medication change recorded as dementia", "Published studies, our own record review", "Studying", "Cognitive decline"],
+      ["Acute kidney injury missing from the discharge summary", "Our own record review", "Studying", "Kidney injury"],
+      ["Codeine and tramadol with strong CYP2D6 inhibitors", "Drug labels", "Proposed", "Substance use"]
+    ], "Statuses run from Proposed and Measuring, through Probing, to Review triggered. Each entry is meant to carry its source and date.")}</div>
+    <div class="part"><span class="part-label">AI and emerging signals</span><div class="card"><p>AI could help read many sources at once and show which signals deserve a closer look, with a clinician reviewing the result.</p><p><button type="button" class="btn goai" data-ai="clinical">See the clinical AI example</button></p></div></div>
+    <div class="part"><p class="band"><b>Keeping it current.</b> Planned: a recurring scan of FAERS, new papers and regulator notices feeds this register. Today the entries are curated by hand, and each one keeps its source and date.</p></div>
+    <div class="bridge"><span class="part-label" style="color:var(--figure)">See a signal in a patient</span><h2>Where each signal shows up</h2><p>Each story follows one fictional patient to the point where a signal triggers a review.</p><div class="cta" id="ctas"></div></div>
+  </div>`;
+}
+
+function drugSafety() {
+  return `<div class="intro">
+    <div class="part herobox"><div class="eyebrow">Precision medication safety</div><h1>What are we missing in medications already in use?</h1>
+      <p class="lead">Patients may miss potentially life-saving or life-changing treatments or experience preventable harm because clinical trials are too costly and time-consuming to evaluate every medication combination and patient population.</p>
+      <p class="lead">Can we use AI and real-world clinical data to uncover hidden risks and potential therapeutic benefits from medications already in use, making future clinical trials more targeted and efficient?</p>
+      <p class="muted heronote">Real-world evidence prioritizes and informs trials. It does not replace randomized confirmation.</p><p><button type="button" class="btn goai" data-ai="causal">See how AI helps</button></p></div>
+    <div class="part"><div class="eyebrow">Drug safety</div><h2>Drugs as probes</h2>
+      <p class="lead">We use medications already in routine care as natural probes of how kidney clearance changes risk and benefit. The kidney is the stress test.</p><p class="lead">Millions of people already take approved drugs, often together, with kidneys that clear them at very different rates. Their records show what trials rarely can. We probe those records first, then decide what truly deserves a trial.</p><p class="muted heronote">A stronger signal at lower kidney function is a reason to look closer, not proof of cause. Kidney disease can itself raise risk, and doses are often adjusted. GLP-1 research sits under treatment benefit that differs between patients.</p></div>
+    <div class="part"><span class="part-label">Why drugs as probes</span>${pitch()}</div>
+    <div class="part"><span class="part-label">The kidney as a stress test for drugs</span>${stress()}</div>
+    <div class="part"><span class="part-label">Drugs as probes of kidney risk</span>${flow([{ h: "Mechanism", t: "Which pairs share a clearance route, a toxic target or an interaction?" }, { h: "Candidate pairs", t: "Combinations already in use, ranked by mechanism and prior reports" }, { h: "Kidney stress test", t: "Compare effects across kidney function bands and care settings" }, { h: "Evidence", t: "Target trial emulation, weighting, negative controls, cross source checks" }, { h: "Decision", t: "Advance, hold or drop before a larger study" }], "The kidney step is the stress test. Each source of evidence is weighed by how trustworthy it is for the question.")}</div>
+
+    <div class="part"><span class="part-label">Four use cases</span><p class="sub">The same probe, applied to harm, to benefit, to a drug pair in the kidney, and to opioids. Each one is at a different stage.</p>
+      <div class="ucgrid">
+        <div class="card uc"><span class="pill teal">Evidence building</span><h4>Gabapentin and the aging brain</h4><p class="muted">Harm</p><dl>
+          <dt>Question</dt><dd>Does a widely used nerve pain drug, cleared by the kidney, raise dementia risk, and for whom?</dd>
+          <dt>The signal</dt><dd>Published observational studies report higher dementia rates among users, and other studies report mixed findings.</dd>
+          <dt>The probe</dt><dd>Compare patients with similar pain conditions, stress the result across kidney function bands, test other medications and conditions, and check it holds across Medicare, Rutgers CRDW and All of Us.</dd>
+          <dt>So far</dt><dd>Earlier preprint findings are being reassessed through an expanded research program. This summary describes the research question rather than treating prior estimates as current results.</dd>
+          <dt>Could change</dt><dd>Better information for prescribers, and a validated dose or monitoring prompt when kidney function falls.</dd></dl>
+          <button type="button" class="btn go2" data-tab="cognition">Evidence under Cognitive decline</button></div>
+        <div class="card uc"><span class="pill amber">Research question</span><h4>GLP-1 drugs and dementia</h4><p class="muted">Benefit</p><dl>
+          <dt>Question</dt><dd>Opportunities to prevent dementia may be missed because we do not know which patients are most likely to benefit or when treatment should begin.</dd>
+          <dt>The signal</dt><dd>Observational studies suggest lower dementia incidence, but results vary by design. EVOKE and EVOKE+ examined progression in symptomatic, amyloid confirmed Alzheimer disease and did not show a slowing of progression. Incidence and progression are distinct questions.</dd>
+          <dt>The probe</dt><dd>Target trial emulation in Medicare, GLP-1 versus DPP-4 initiators, with weighting. Then machine learning to see how age, weight, kidney function and cardiovascular disease change the effect.</dd>
+          <dt>So far</dt><dd>Proposed research. No effect estimate is shown here, and observational data cannot by themselves separate protection from treatment selection.</dd>
+          <dt>Could change</dt><dd>Show who might benefit most, and guide the design of future dementia prevention trials.</dd></dl>
+          <button type="button" class="btn go2" data-tab="cognition">Evidence under Cognitive decline</button> <button type="button" class="btn goai" data-ai="causal">See the causal AI example</button></div>
+        <div class="card uc"><span class="pill amber">Preliminary</span><h4>Vancomycin with piperacillin tazobactam</h4><p class="muted">A drug pair in the kidney</p><dl>
+          <dt>Question</dt><dd>Does adding piperacillin tazobactam to vancomycin injure the kidney, or only change how creatinine behaves? The two need different responses.</dd>
+          <dt>The signal</dt><dd>Pooled analyses report higher AKI risk with this pair.</dd>
+          <dt>The probe</dt><dd>Compare with vancomycin plus cefepime, split by baseline kidney function and by ICU or not, and separate true injury from changes in how creatinine behaves.</dd>
+          <dt>So far</dt><dd>Preliminary work is not shown here.</dd>
+          <dt>Could change</dt><dd>Next: cystatin C, urine output and clinician review.</dd></dl>
+          <button type="button" class="btn go2" data-tab="kidney">Evidence under Kidney injury</button></div>
+        <div class="card uc"><span class="pill gray">Proposed</span><h4>Opioids and added sedation</h4><p class="muted">Interaction risk, through OUD and SUD noise</p><dl>
+          <dt>Question</dt><dd>Where do kidney dependent opioids, enzyme interactions and added sedatives create risk, apart from the noise of substance use?</dd>
+          <dt>The signal</dt><dd>Morphine and codeine metabolites build up as kidney function falls. The FDA warns of breathing problems with gabapentinoids plus opioids. CYP2D6 inhibitors change codeine and tramadol.</dd>
+          <dt>The probe</dt><dd>Compare kidney dependent with kidney independent opioids across kidney function bands, and pairs such as opioid plus gabapentinoid. Watch altered mental status, delirium, falls, naloxone use and respiratory events.</dd>
+          <dt>So far</dt><dd>Probes are proposed, with no results yet.</dd>
+          <dt>Could change</dt><dd>Safer prescribing for people with impaired kidneys and substance use, without blaming any one drug.</dd></dl>
+          <button type="button" class="btn go2" data-tab="substance">Evidence under Substance use</button></div>
+      </div></div>
+    <div class="part"><span class="part-label">How AI makes this possible at scale <button type="button" class="btn goai" data-ai="causal" style="margin-left:8px">See AI &amp; Precision Medicine</button></span>${cards([{ h: "Find hidden patterns", t: "Machine learning can uncover patterns across millions of patient records that may otherwise go unnoticed." }, { h: "Demand convergence", t: "Test whether findings hold across Medicare claims, Rutgers clinical records and other datasets before acting." }, { h: "Personalize", t: "Machine learning can help identify which patients may benefit most or face the greatest risk, based on age, kidney function and health history." }], "g3")}</div>
+    <div class="part"><span class="part-label">From signal to prescribing decision: validate first</span>${flow([{ h: "A new medication order", t: "A clinician orders a drug for an older adult whose kidney function is falling." }, { h: "Emerging signals", t: "Published studies and our own records point to a possible concern." }, { h: "Evaluate the evidence", t: "Compare similar patients, test the combination, and check that the signal holds across data sources." }, { h: "A future alert", t: "Only if the finding is validated, a prompt helps the clinician review the dose or consider alternatives." }])}
+    </div>
+
+    ${papersBlock("drugsafety")}
+    <div class="bridge"><span class="part-label" style="color:var(--figure)">See it work</span><h2>Five patients show how it works</h2><p>Each story follows one fictional patient day by day, from the first signal to a source linked draft note for the clinician.</p><div class="cta" id="ctas"></div></div>
+  </div>`;
+}
+SC.unshift({ id: "drugsafety", spoke: "Drug safety", tab: "Drugs as probes", special: true, steps: [], note: [] });
+SC.push({ id: "emerging", spoke: "Drug safety", tab: "Emerging risk", special: true, steps: [], note: [] });
+SC.push({ id: "activity", spoke: "Drug safety", tab: "Research Activity", special: true, steps: [], note: [] });
+SC.splice(1, 0, { id: "ai", spoke: "Drug safety", tab: "AI & Precision Medicine", special: true, steps: [], note: [] });
+
+
+EVID.ibogaine = () => ibo();
+const PAPERS = {
+  refeeding: [["Data quality versus algorithm complexity in refeeding syndrome prediction", "ASPEN 2027", "Abstract accepted"], ["Timing of electrolyte abnormalities relative to nutrition orders in critically ill adults", "ASPEN 2027", "Abstract accepted"], ["Prevalence of refeeding syndrome in critically ill adults", "ASPEN 2027", "Abstract accepted"]],
+  ibogaine: [["Letter to the editor responding to Zigler et al.", "Military Medicine", "Published"]]
+};
+function papersBlock(id) {
+  return PAPERS[id] ? `<div class="part"><span class="part-label">Published and accepted work for this story</span>${table(["Work", "Venue", "Status"], PAPERS[id])}</div>` : "";
+}
+const EXTRA = {
+  cognition: () => `<div class="part"><span class="part-label">The published studies this responds to</span><p class="band">Published observational studies of gabapentinoids and dementia report higher rates among users, and other studies report mixed findings. These are associations, not proof of cause. What drives them is the research question: the drug, the pain, the kidney or the other medications.</p></div>
+    <div class="part"><span class="part-label">Making cognition tangible in the data</span>${table(["Source", "What it shows", "What distorts it"], [["Claims", "Diagnosis codes, visits, dementia drug fills", "Diagnosis lags onset, under recording, delirium coded as dementia"], ["EHR", "Problem lists, notes, cognitive and delirium screens, labs, administered drugs", "Inconsistent screening and documentation gaps"], ["MRI", "Brain volumes and white matter changes", "Scanner differences, age and vascular disease, head size"], ["Blood markers", "Plasma biomarkers of Alzheimer pathology", "Levels can shift with kidney function and body size"], ["Medications", "Exposure, dose and duration", "Dispensing is not ingestion, and dosing depends on kidney function and weight"]], "Kidney function, age, weight, timing and medications act on both the true state and its measurement.")}</div>
+    <div class="part"><span class="part-label">What the literature says</span>${lit(["Gabapentin toxicity in kidney disease is a preventable cause of harm [1]", "Gabapentin studies of dementia and cognitive change in older adults report mixed findings [2, 3]", "GLP-1 studies suggest lower dementia incidence, but results vary by design [4]", "Oral semaglutide did not slow symptomatic early Alzheimer disease [5]"], "Whether gabapentinoid findings reflect the drug, the pain indication or kidney function, and whether GLP-1 differences vary across patient groups, is unknown.", ["Zand L, McKian KP, Qian Q. Am J Med 2010;123:367-373.", "Risk of dementia following gabapentin prescription in chronic low back pain patients. PubMed 40639955.", "The association of gabapentin initiation and neurocognitive changes in older adults with normal cognition. PubMed 36506564.", "Seminer A, et al. Cardioprotective glucose-lowering agents and dementia risk. JAMA Neurol 2025;82:450-460.", "Cummings JL, et al. Oral semaglutide in early symptomatic Alzheimer disease (EVOKE and EVOKE+). Lancet 2026;407:2167-2179."])}</div>`,
+  kidney: () => `<div class="part"><span class="part-label">Documentation is part of the system</span><p class="sub">Evidence found in the record should end up in the record.</p><div class="two"><div class="card"><span class="tag">Guardrails</span>${list(["Summarizes verified, time stamped facts only", "Does not diagnose or infer unsupported causes", "Every statement links to its source", "A clinician confirms what is recorded"])}</div><div class="card dark"><p class="big">Spot the concern, then document it for clinician review.</p><p class="muted">Tested offline first: 50 to 75 cases comparing language model summaries, fixed field templates and existing discharge summaries. Real time use is the direction, not yet shown.</p></div></div></div><div class="part"><span class="part-label">Surveillance demo: the start of the build</span>${surveil()}</div>`,
+  ibogaine: () => `<div class="part"><span class="part-label">Why this is an emerging risk</span>${cards([{ h: "A therapy gaining attention", t: "Federal attention to ibogaine for veterans with opioid use disorder and PTSD is growing, and screening standards are expected." }, { h: "A drug cleared by one enzyme", t: "Ibogaine is broken down by CYP2D6, and it carries cardiac risk. Anything that blocks the enzyme can raise exposure." }, { h: "Medicines, not only genes", t: "Strong inhibitors such as bupropion, paroxetine and fluoxetine can make a normal metabolizer act like a slow one." }])}</div>
+    <div class="part"><span class="part-label">The ibogaine series</span>${flow([{ h: "Landscape", t: "Systematic review with a pharmacovigilance analysis, Journal of Opioid Management. In proof." }, { h: "Early signal", t: "Letter to the editor in Military Medicine on screening gaps. Published." }, { h: "Restricted medications", t: "Prevalence of trial restricting medications among people with OUD across All of Us, CRDW and Medicare. Manuscript in preparation for journal submission." }, { h: "Next", t: "Medicare cardiac outcomes, then a screening tool built on the first three. Planned." }])}</div>
+    <div class="part"><span class="part-label">What the literature says</span>${lit(["Ibogaine is metabolized to noribogaine through CYP2D6 [1]", "Fatalities temporally associated with ibogaine use have been reported, with cardiac events among them [2]", "Medicines that inhibit CYP2D6 can change how a person handles CYP2D6 dependent drugs, called phenoconversion [3]"], "How often people who might join ibogaine trials already take strong inhibitors, and whether genotype alone would catch it, is what the series tests.", ["Obach RS, Pablo J, Mash DC. Cytochrome P4502D6 catalyzes the O-demethylation of ibogaine to 12-hydroxyibogamine. Drug Metab Dispos 1998;26:764-768.", "Alper KR, Stajic M, Gill JR. Fatalities temporally associated with the ingestion of ibogaine. J Forensic Sci 2012;57:398-412.", "Duarte JD, et al. Clin Pharmacol Ther 2024. doi:10.1002/cpt.3351."])}</div>`,
+  refeeding: () => `<div class="part"><span class="part-label">What the literature says</span>${lit(["Severe refeeding syndrome can cause cardiac and respiratory complications [1]", "IV dextrose can supply calories before formal nutrition starts [2]", "AKI, CKD and kidney replacement therapy alter the same electrolyte trajectories [3]", "Automated refeeding screening is feasible in practice [4]"], "Whether aligning actual calorie exposure, kidney context and clinical evidence finds events that need review better than nutrition order screening is not established.", ["da Silva JSV, et al. ASPEN consensus recommendations for refeeding syndrome. Nutr Clin Pract 2020;35:178-195.", "Bousie E, et al. Relevance of non-nutritional calories in mechanically ventilated critically ill patients. Eur J Clin Nutr 2016;70:1443-1450.", "Pistolesi V, et al. Hypophosphatemia in critically ill patients with AKI on renal replacement therapies. J Nephrol 2019;32:895-908.", "Heuft L, et al. Development, design and utilization of a CDSS for refeeding syndrome in real life inpatient care. Nutrients 2023;15:3712."])}</div>`
+};
+
+const HERO = {
+  refeeding: "Patients face potentially life threatening metabolic complications or unnecessary interventions because current screening cannot reliably distinguish refeeding related abnormalities from other causes.",
+  kidney: "Patients risk drug toxicity, inadequate treatment and unnecessary medication changes because we cannot reliably distinguish true kidney dysfunction from misleading changes in renal biomarkers.",
+  cognition: "Patients may receive incorrect dementia diagnoses or inappropriate treatment because medication related cognitive symptoms can be difficult to distinguish from neurodegenerative disease.",
+  substance: "Kidney dependent opioids, interacting medicines and added sedatives can combine into risk that is hard to separate from the noise of substance use.",
+  ibogaine: "Ordinary prescriptions that change how the body handles ibogaine may quietly decide who can be treated safely, and cardiac risk makes that hard to see."
+};
+const HERO2 = {
+  refeeding: "Calories can start before any formal nutrition order, for example through IV dextrose, so screening that waits for the order can miss early exposure.",
+  kidney: "A misleading rise can raise a false alert, and a misleading normal value can give false reassurance. Both change dosing and treatment.",
+  cognition: "", substance: "", ibogaine: ""
+};
+const LENS = {
+  refeeding: "Kidney function changes how phosphate, potassium and magnesium are cleared, so the same low value can mean different things in different patients.",
+  kidney: "The kidney is the subject here: telling true injury from a change in how creatinine behaves.",
+  cognition: "Gabapentin is cleared by the kidney, so a dose that fits at one level of kidney function can build up as it falls.",
+  substance: "Morphine and codeine metabolites build up as kidney function falls, and gabapentinoids are cleared by the kidney too.",
+  ibogaine: "Ibogaine is handled mainly by an enzyme, not the kidney, so this story shows where the kidney lens gives way to drug interactions. Other medicines a patient takes may still depend on the kidney."
+};
+const AIL = {
+  refeeding: ["AI could help by weighing timing and data quality together, so a low electrolyte that arrives before a nutrition order is told apart from other causes.", "predictive", "See the predictive AI example"],
+  kidney: ["Clinical rules and proposed models could separate true injury from changes in how creatinine behaves, with a clinician reviewing every flag.", "clinical", "See the clinical AI example"],
+  cognition: ["Causal machine learning could ask which patients differ in how a medication relates to cognitive outcomes, once the comparison groups are built with care.", "causal", "See the causal AI example"],
+  substance: ["Clinical rules and proposed models could flag kidney dependent opioids and sedating combinations for a clinician to review.", "clinical", "See the clinical AI example"],
+  ibogaine: ["Language models can help screen and extract from a large evidence base, with researchers verifying each step.", "generative", "See the generative AI example"]
+};
+function intro(sc) {
+  return `<div class="intro">
+    <div class="part herobox"><div class="eyebrow">${h(sc.tab)}</div><h1>${h(sc.tab)}</h1><p class="lead">${h(HERO[sc.id])}</p><p class="jumpf"><button type="button" class="linkbtn" data-jump="research-findings">Jump to research findings</button></p></div>
+    <div class="bridge" id="story-begins"><span class="part-label" style="color:var(--figure)">The story begins</span><h2>${h(sc.title)}</h2><p>${h(sc.patient)}</p><p>Fictional patient, invented values. Scroll to follow the chart, the scene and the draft note as the days pass.</p></div>
+  </div>`;
+}
+function chapter(sc, i) {
+  const st = sc.steps[i], last = i === sc.steps.length - 1;
+  const added = sc.note.filter(n => n.at === i);
+  return `<section class="chap ${st.flag ? "flagged" : ""}" aria-label="Day ${st.day}"><div class="rail"><span class="dotn">${i + 1}</span>${last ? "" : '<span class="line"></span>'}</div><div class="chap-body">
+    <h3>Day ${st.day}. ${h(st.cap)}</h3>
+    <div class="stage-two"><div class="panel scene">${sceneSVG(sc, st)}<div class="subtitle"><div class="cap">Day ${st.day}</div><div class="say">${h(st.say)}</div></div></div><div class="panel"><div class="panel-label">${sc.id === "ibogaine" ? "Heart tracing and drugs on one timeline" : "Kidney function, labs and drugs on one timeline"}</div><div class="chartbox">${chartSVG(sc, i)}</div></div></div>
+    <div class="two"><div class="card"><span class="tag">What the system sees</span><p>${h(st.sees)}</p></div><div class="card noise"><span class="tag">Signal or noise</span><p>${h(st.noise)}</p></div></div>
+    ${added.length ? `<div class="added"><span class="tag">Added to the draft note</span><ul>${added.map(n => `<li>${h(n.t)} ${n.s ? `<span class="src">[${h(n.s)}]</span>` : ""}</li>`).join("")}</ul></div>` : ""}
+  </div></section>`;
+}
+function finale(sc) {
+  return `<div class="finale"><div class="fin-note"><div class="note-top"><h3>Draft note for clinician review</h3><span class="rev">Source linked. Nothing is recorded until a clinician confirms it.</span></div><ul>${sc.note.map(n => `<li><span class="nt">${h(n.t)} ${n.s ? `<span class="src">[${h(n.s)}]</span>` : ""}</span>${n.k ? `<span class="key"><i aria-hidden="true">←</i> ${h(n.k)}</span>` : ""}</li>`).join("")}</ul><p class="keylegend">Red notes mark the point each line makes in this story.</p><p class="cert">${h(sc.cert)}</p></div>
+  <div class="part researchhead" id="research-findings"><div class="eyebrow">What the research tells us</div><h2>The research behind this story</h2><p class="lead">A time aware, renal aware system that separates real clinical signals from noise in refeeding, kidney injury and emerging cognitive impairment, and drafts source linked documentation of what it finds for clinician review.</p>${HERO2[sc.id] ? `<p class="band">${h(HERO2[sc.id])}</p>` : ""}<p class="band lens"><b>Kidney lens.</b> ${h(LENS[sc.id])}</p><p><button type="button" class="btn" data-jump="story-begins">Back to patient story</button></p></div>
+  <div class="part"><span class="part-label">The idea. Select a spoke to see what sits behind it.</span>${hub()}<div class="detail" id="hubdetail" aria-live="polite"></div></div>
+  <div class="part"><span class="part-label">One engine, three steps</span>${flow([{ h: "See the patient on one timeline", t: "Align calories, drugs, kidney function, labs and clinical indicators to the same clock." }, { h: "Separate signal from noise", t: "Weigh each source by how trustworthy it is for this patient, and state how certain the result is." }, { h: "Draft the documentation", t: "Produce a source linked summary of verified facts for a clinician to review and confirm." }])}</div>
+  <p class="why">${h(sc.why)}</p>
+  <div class="part"><span class="part-label">The evidence behind this story</span>${EVID[sc.id]()}</div>${CONSULT[sc.id] ? `<div class="part">${consult(CONSULT[sc.id])}</div>` : ""}${EXTRA[sc.id] ? EXTRA[sc.id]() : ""}${papersBlock(sc.id)}
+  <div class="part"><span class="part-label">AI and what it could change</span><div class="card"><p>${h(AIL[sc.id][0])}</p><p><button type="button" class="btn goai" data-ai="${AIL[sc.id][1]}">${h(AIL[sc.id][2])}</button></p></div></div>
+  <p class="band"><b>Where this stands.</b> ${h(NEXT[sc.id])}</p></div>`;
+}
+function render() {
+  const sc = SC[cur];
+  if (sc.special) {
+    document.getElementById("story").innerHTML = sc.id === "emerging" ? emerging() : sc.id === "ai" ? aiPage() : sc.id === "activity" ? activityPage() : drugSafety();
+    const c = document.getElementById("ctas"); if (c) { c.innerHTML = SC.filter(s => !s.special).map(s => `<button type="button" class="btn" data-i="${SC.indexOf(s)}">${h(s.tab)}</button>`).join("");
+    c.querySelectorAll(".btn").forEach(b => b.onclick = () => pick(+b.dataset.i, true)); }
+    bindGo2();
+    document.querySelectorAll(".tab").forEach((t, i) => t.setAttribute("aria-selected", i === cur ? "true" : "false"));
+    return;
+  }
+  document.getElementById("story").innerHTML = intro(sc) + sc.steps.map((_, i) => chapter(sc, i)).join("") + finale(sc);
+  document.querySelectorAll(".tab").forEach((t, i) => t.setAttribute("aria-selected", i === cur ? "true" : "false"));
+  drawHubs();
+  hubSel = SC[cur].spoke;
+  bindHubs();
+  bindGo2();
+}
+function bindGo2() {
+  document.querySelectorAll(".go2").forEach(b => b.onclick = () => pick(SC.findIndex(s => s.id === b.dataset.tab), true));
+  document.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => { const t = document.getElementById(b.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  document.querySelectorAll(".goai").forEach(b => b.onclick = () => { pick(SC.findIndex(s => s.id === "ai"), false); try { history.replaceState(null, "", "#ai"); } catch (e) {} const t = document.getElementById("ai-" + b.dataset.ai); if (t) t.scrollIntoView({ block: "start", behavior: "instant" }); });
+}
+function pick(i, push) { cur = i; render(); if (push) { try { history.replaceState(null, "", "#" + SC[i].id); } catch (e) {} window.scrollTo({ top: 0 }); } }
+const tabs = document.getElementById("tabs");
+SC.forEach((s, i) => { const b = document.createElement("button"); b.className = "tab"; b.setAttribute("role", "tab"); b.textContent = s.tab; b.onclick = () => pick(i, true); tabs.appendChild(b); });
+function fromHash() { const k = SC.findIndex(s => s.id === location.hash.replace("#", "")); pick(k >= 0 ? k : 0, false); }
+window.addEventListener("hashchange", fromHash);
+fromHash();
+
+function drawHubs() {
+  document.querySelectorAll(".hub").forEach(hub => {
+    const svg = hub.querySelector(".hublines"), core = hub.querySelector(".core");
+    if (!svg || !core) return;
+    const hr = hub.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + hr.width + " " + hr.height);
+    svg.innerHTML = "";
+    if (window.innerWidth <= 760) return;
+    const cr = core.getBoundingClientRect(), cx = cr.left - hr.left + cr.width / 2, cy = cr.top - hr.top + cr.height / 2;
+    hub.querySelectorAll(".spoke").forEach(sp => {
+      const r = sp.getBoundingClientRect(), left = (r.left + r.right) / 2 < cr.left + cr.width / 2;
+      const x = (left ? r.right : r.left) - hr.left, y = r.top - hr.top + r.height / 2;
+      svg.insertAdjacentHTML("beforeend", `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="5" fill="var(--teal)"/>`);
+    });
+  });
+}
+window.addEventListener("resize", drawHubs);
+window.addEventListener("load", drawHubs);
+</script>
